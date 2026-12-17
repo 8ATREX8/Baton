@@ -1,0 +1,53 @@
+/* Settings: the project's standing rules card and the Skills manager. Theme tokens only, so every palette
+   in light and dark follows; tones use data-tone rather than the global .check/.ok classes. */
+
+.rules-card code, .skills-panel code { font-family: var(--font-mono); font-size: 12px; }
+.rules-sources { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.rules-sources li { display: flex; align-items: center; gap: var(--sp-2); padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface-2); font-size: var(--fs-sm); }
+.rules-sources code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rules-chars { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rules-tag { padding: 0 7px; border-radius: var(--r-pill); background: var(--surface); color: var(--text-2); font-size: 11px; line-height: 18px; }
+.rules-tag[data-tone=warn] { background: var(--attention-soft); color: var(--attention); }
+.rules-note { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--attention-soft); color: var(--attention); font-size: 12.5px; line-height: 1.55; }
+.rules-note[data-tone=ok] { background: var(--ok-soft); color: var(--ok); }
+.rules-error { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--bad-soft); color: var(--bad); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.rules-preview { border: 1px solid var(--line); border-radius: var(--r-sm); }
+.rules-preview summary { padding: 6px 10px; cursor: pointer; font-size: var(--fs-sm); color: var(--text-2); }
+.rules-preview summary small { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rules-preview pre, .skill-preview { margin: 0; max-height: 320px; overflow: auto; padding: 10px 12px; border-top: 1px solid var(--line);
+  background: var(--surface-2); color: var(--text); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rules-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+.skills-panel { display: flex; flex-direction: column; gap: var(--sp-3); }
+.skills-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.skills-toolbar .btn { display: inline-flex; align-items: center; gap: 4px; }
+.skills-filter { display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.skills-filter button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; color: var(--muted); font-size: var(--fs-sm); }
+.skills-filter button:hover { color: var(--text); }
+.skills-filter button[aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.skills-filter small { color: var(--muted); font-size: 11px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.skills-notice { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ok-soft); color: var(--ok); font-size: 12.5px; }
+
+.skill-form .field small { font-size: 11.5px; }
+.skill-scope-choice, .skill-modes { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
+.skill-form-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+
+.skill-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.skill-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; }
+.skill-row + .skill-row { border-top: 1px solid var(--line); }
+.skill-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); }
+.skill-row-head b { font-weight: 600; font-size: var(--fs-sm); }
+.skill-modes-tag { color: var(--muted); font-size: 11.5px; }
+.skill-readonly-tag { padding: 0 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2); font-size: 11px; line-height: 18px; white-space: nowrap; }
+.skill-override-tag { padding: 0 7px; border-radius: var(--r-pill); background: var(--attention-soft); color: var(--attention); font-size: 11px; line-height: 18px; white-space: nowrap; }
+.skill-override-warn { color: var(--attention); line-height: 1.5; }
+.skill-size { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.skill-row-actions { display: inline-flex; gap: var(--sp-3); margin-left: auto; }
+.skill-row-desc { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.55; }
+.skill-row-path { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.skill-references { color: var(--text-2); font-size: 11.5px; }
+.skill-references summary { width: fit-content; cursor: pointer; }
+.skill-references ul { margin: 4px 0; padding-inline-start: var(--sp-4); }
+.skill-references li { overflow-wrap: anywhere; }
+.skill-row .skill-preview { margin-top: 4px; border: 1px solid var(--line); border-radius: var(--r-sm); }

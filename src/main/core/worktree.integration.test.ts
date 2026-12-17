@@ -1,0 +1,282 @@
+import { execFile } from 'node:child_process'
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
+import { promisify } from 'node:util'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { approvedBatchTree, commitAll, createWorktree, editedPaths, getDiff, getReviewDiff, hasTrackedChanges, isGitRepo, MergeConflictError, mergeWorktree, prepareWorktree, removeWorktree, restoreLineEndingOnlyChanges, setBatchTreeRef, stageReviewedDraft } from './worktree'
+
+const exec = promisify(execFile)
+// The lifecycle cases start dozens of real Git processes, especially on Windows; one takes 12–14 s during a full
+// parallel integration run.
+vi.setConfig({ testTimeout: 40_000 })
+let dir: string
+let repo: string
+let worktrees: string
+const git = async (...args: string[]) => (await exec('git', args, { cwd: repo })).stdout.trim()
+
+beforeEach(async () => {
+  const tmp = resolve('.tmp-test')
+  await mkdir(tmp, { recursive: true })
+  dir = await mkdtemp(join(tmp, 'git-'))
+  repo = join(dir, 'sample repo')
+  worktrees = join(dir, 'worktrees')
+  await mkdir(repo)
+  await git('init', '-b', 'main')
+})
+
+afterEach(async () => { await rm(dir, { recursive: true, force: true, maxRetries: 3 }) })
+
+it('creates an isolated branch, diffs from its fork, merges and removes it twice', async () => {
+  await writeFile(join(repo, 'old.txt'), 'rename me\n')
+  await writeFile(join(repo, 'removed.txt'), 'gone\n')
+  await writeFile(join(repo, 'edit.txt'), 'before\n')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'task-1', worktrees)
+  const path = info.worktreePath
+  expect(info).toMatchObject({ baseBranch: 'main', branch: 'baton/task-1' })
+  expect(relative(worktrees, dirname(path))).toMatch(/^sample repo-[a-f0-9]+$/)
+  expect(path).toBe(join(dirname(path), 'task-1'))
+  expect(await isGitRepo(path)).toBe(true)
+  expect(await getDiff(repo, info)).toEqual([])
+  await rename(join(path, 'old.txt'), join(path, '新 name.txt'))
+  await rm(join(path, 'removed.txt'))
+  await writeFile(join(path, 'edit.txt'), 'after\n')
+  await writeFile(join(path, '新增.txt'), 'hello\n')
+  await writeFile(join(path, 'image.bin'), Buffer.from([0, 1, 2]))
+  expect(await commitAll(path, 'task changes')).toBe(true)
+  expect(await commitAll(path, 'nothing')).toBe(false)
+  expect(await git('log', '-1', '--format=%an <%ae>', info.branch)).toBe('Baton <baton@local>')
+  await writeFile(join(repo, 'base-only.txt'), 'independent')
+  await commitAll(repo, 'advance base')
+  const diff = await getDiff(repo, info)
+  expect(diff).toHaveLength(5)
+  expect(diff).toEqual(expect.arrayContaining([
+    { path: '新 name.txt', status: 'R', additions: 0, deletions: 0, patch: expect.stringContaining('rename from old.txt') },
+    { path: 'image.bin', status: 'A', additions: 0, deletions: 0, patch: '(binary)' },
+    { path: 'removed.txt', status: 'D', additions: 0, deletions: 1, patch: expect.stringContaining('-gone') },
+    { path: '新增.txt', status: 'A', additions: 1, deletions: 0, patch: expect.stringContaining('+hello') },
+    { path: 'edit.txt', status: 'M', additions: 1, deletions: 1, patch: expect.stringContaining('+after') }
+  ]))
+  await mergeWorktree(repo, info)
+  expect(await git('rev-parse', 'HEAD^2')).toBe(await git('rev-parse', info.branch))
+  expect((await readFile(join(repo, '新增.txt'), 'utf8')).trim()).toBe('hello')
+  await removeWorktree(repo, info)
+  await removeWorktree(repo, info)
+  expect(await git('branch', '--list', info.branch)).toBe('')
+  expect(await isGitRepo(path)).toBe(false)
+})
+
+it('accepts a normalized snapshot rewrite but rejects real working tree or index changes after a check', async () => {
+  await git('config', 'core.autocrlf', 'true')
+  const path = join(repo, 'snapshot.snap')
+  await writeFile(path, 'expected\r\n')
+  await commitAll(repo, 'initial')
+  await writeFile(path, 'expected\n')
+  expect(await hasTrackedChanges(repo)).toBe(false)
+  await writeFile(path, 'changed\n')
+  expect(await hasTrackedChanges(repo)).toBe(true)
+  await git('add', 'snapshot.snap')
+  await writeFile(path, 'expected\n')
+  expect(await hasTrackedChanges(repo)).toBe(true)
+})
+
+it('restores only pure CRLF/LF tracked modifications while leaving substantive, staged, binary, deleted and untracked edits intact', async () => {
+  await git('config', 'core.autocrlf', 'false')
+  await writeFile(join(repo, 'pure.snap'), 'line1\r\nline2\r\n')
+  await writeFile(join(repo, 'real.txt'), 'line1\r\nline2\r\n')
+  await writeFile(join(repo, 'staged.snap'), 'line1\r\n')
+  await writeFile(join(repo, 'data.bin'), Buffer.from([0x00, 0x0d, 0x0a, 0x01]))
+  await writeFile(join(repo, 'gone.txt'), 'keep\r\n')
+  await commitAll(repo, 'initial crlf files')
+
+  // Pure CRLF -> LF rewrite: detected as dirty before restore, restored cleanly afterward.
+  await writeFile(join(repo, 'pure.snap'), 'line1\nline2\n')
+  expect(await hasTrackedChanges(repo)).toBe(true)
+  expect(await restoreLineEndingOnlyChanges(repo)).toEqual(['pure.snap'])
+  expect(await hasTrackedChanges(repo)).toBe(false)
+  expect(await readFile(join(repo, 'pure.snap'), 'utf8')).toBe('line1\r\nline2\r\n')
+
+  // Mixed scenario: only pure.snap should be restored; substantive, staged, binary, deleted, untracked remain untouched.
+  await writeFile(join(repo, 'pure.snap'), 'line1\nline2\n')
+  await writeFile(join(repo, 'real.txt'), 'line1\nline2-edited\n')
+  await writeFile(join(repo, 'staged.snap'), 'line1-staged\r\n')
+  await git('add', 'staged.snap')
+  await writeFile(join(repo, 'staged.snap'), 'line1-staged\n')
+  await writeFile(join(repo, 'data.bin'), Buffer.from([0x00, 0x0a, 0x01]))
+  await rm(join(repo, 'gone.txt'))
+  await writeFile(join(repo, 'untracked.tmp'), 'temp\n')
+
+  expect(await restoreLineEndingOnlyChanges(repo)).toEqual(['pure.snap'])
+  expect(await readFile(join(repo, 'pure.snap'), 'utf8')).toBe('line1\r\nline2\r\n')
+  expect(await readFile(join(repo, 'real.txt'), 'utf8')).toBe('line1\nline2-edited\n')
+  expect(await readFile(join(repo, 'staged.snap'), 'utf8')).toBe('line1-staged\n')
+  expect(await readFile(join(repo, 'data.bin'))).toEqual(Buffer.from([0x00, 0x0a, 0x01]))
+  expect(await readFile(join(repo, 'untracked.tmp'), 'utf8')).toBe('temp\n')
+  expect(await hasTrackedChanges(repo)).toBe(true)
+})
+
+it('distinguishes an empty commit from mixed CRLF/LF changes in the committed blobs', async () => {
+  await git('config', 'core.autocrlf', 'false')
+  await writeFile(join(repo, 'lines.txt'), 'first\r\nsecond\nlast')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'endings', worktrees)
+  await git('-C', info.worktreePath, '-c', 'user.name=Baton', '-c', 'user.email=baton@local',
+    'commit', '--allow-empty', '-m', 'no tree change')
+  const empty = await git('rev-parse', info.branch)
+  await writeFile(join(info.worktreePath, 'lines.txt'), 'first\nsecond\r\nlast')
+  await commitAll(info.worktreePath, 'line endings only')
+  await writeFile(join(info.worktreePath, 'lines.txt'), 'uncommitted edit')
+  expect(await getReviewDiff(repo, info, empty)).toMatchObject({ kind: 'none', revision: empty })
+  expect(await getReviewDiff(repo, info)).toMatchObject({
+    kind: 'line-endings-only', evidence: '仅有 CRLF/LF 行尾变化。'
+  })
+  expect(await getDiff(repo, info)).toHaveLength(1)
+})
+
+it('isolates a single real edit among mixed endings within and across files', async () => {
+  await git('config', 'core.autocrlf', 'false')
+  await writeFile(join(repo, 'edit.txt'), 'first\r\nbefore\nlast\r\n')
+  await writeFile(join(repo, 'noise.txt'), 'other\n')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'one-line', worktrees)
+  await writeFile(join(info.worktreePath, 'edit.txt'), 'first\nafter\r\nlast\n')
+  await writeFile(join(info.worktreePath, 'noise.txt'), 'other\r\n')
+  await commitAll(info.worktreePath, 'edit one line')
+  const { kind, evidence } = await getReviewDiff(repo, info)
+  expect(kind).toBe('content')
+  expect(evidence).not.toContain('noise.txt')
+  expect(evidence).not.toContain('\r')
+  expect(evidence.split('\n').filter(line => /^[+-](?![+-]{2} )/.test(line))).toEqual(['-before', '+after'])
+})
+
+it('keeps final-newline, whitespace and empty-file changes alongside CRLF conversions', async () => {
+  await git('config', 'core.autocrlf', 'false')
+  await writeFile(join(repo, 'add-lf'), 'first\r\nlast')
+  await writeFile(join(repo, 'drop-lf'), 'first\nlast\r\n')
+  await writeFile(join(repo, 'space'), 'value \r\n')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'boundaries', worktrees)
+  await writeFile(join(info.worktreePath, 'add-lf'), 'first\nlast\r\n')
+  await writeFile(join(info.worktreePath, 'drop-lf'), 'first\r\nlast')
+  await writeFile(join(info.worktreePath, 'space'), 'value\n')
+  await writeFile(join(info.worktreePath, 'empty'), '')
+  await commitAll(info.worktreePath, 'significant changes')
+  const { kind, evidence } = await getReviewDiff(repo, info)
+  expect(kind).toBe('content')
+  expect(evidence).toContain('"add-lf"：文件末尾新增换行')
+  expect(evidence).toContain('"drop-lf"：文件末尾移除换行')
+  expect(evidence).toContain('-value \n+value\n')
+  expect(evidence).toContain('diff --git a/empty b/empty\nnew file mode')
+})
+
+it('stages a reviewed draft on an advanced base and leaves a clean retry checkout on conflict', async () => {
+  await writeFile(join(repo, 'old.txt'), 'before\n')
+  await commitAll(repo, 'initial')
+  const first = await createWorktree(repo, 'attempt-1', worktrees)
+  await writeFile(join(first.worktreePath, 'old.txt'), 'reviewed draft\n')
+  await writeFile(join(first.worktreePath, 'draft.txt'), 'another edit\n')
+  await commitAll(first.worktreePath, 'candidate')
+  const revision = await git('rev-parse', first.branch)
+  await writeFile(join(repo, 'sibling.txt'), 'passed\n')
+  await commitAll(repo, 'parallel task passed')
+  const next = await createWorktree(repo, 'attempt-2', worktrees)
+  const base = await git('rev-parse',next.branch)
+  expect((await approvedBatchTree(next.worktreePath,[base])).privateRef).toBeUndefined()
+  expect(await stageReviewedDraft(next.worktreePath, revision)).toBe(true)
+  expect((await git('-C', next.worktreePath, 'diff', '--cached', '--name-only')).split('\n')).toEqual(['draft.txt','old.txt'])
+  expect((await readFile(join(next.worktreePath, 'sibling.txt'),'utf8')).trimEnd()).toBe('passed')
+  expect(await git('rev-parse', next.branch)).toBe(await git('rev-parse', 'main'))
+  const scope = await approvedBatchTree(next.worktreePath,[base,revision])
+  expect(scope.privateRef).toBe(true)
+  await setBatchTreeRef(repo,'retry',2,scope.tree)
+  await writeFile(join(next.worktreePath,'approved.txt'),'batch edit')
+  await commitAll(next.worktreePath,'apply approved edit atop the staged draft')
+  const final = await git('rev-parse',next.branch)
+  expect(await git('rev-parse','refs/baton/batch-trees/retry/2')).toBe(scope.tree)
+  expect(await editedPaths(repo,scope.tree,final)).toEqual(['approved.txt'])
+  await setBatchTreeRef(repo,'retry',2)
+  expect(await git('for-each-ref','refs/baton/batch-trees')).toBe('')
+  await writeFile(join(repo, 'old.txt'), 'different accepted edit\n')
+  await commitAll(repo, 'parallel overlap')
+  const conflict = await createWorktree(repo, 'conflicting-attempt', worktrees)
+  expect(await stageReviewedDraft(conflict.worktreePath, revision)).toBe(false)
+  expect(await git('-C', conflict.worktreePath, 'status', '--porcelain')).toBe('')
+  expect(await git('-C', conflict.worktreePath, 'write-tree')).toBe(await git('rev-parse', 'main^{tree}'))
+  expect((await readFile(join(conflict.worktreePath, 'old.txt'), 'utf8')).trimEnd()).toBe('different accepted edit')
+  expect(await git('rev-parse', conflict.branch)).toBe(await git('rev-parse', 'main'))
+  expect(await stageReviewedDraft(conflict.worktreePath, 'HEAD')).toBe(true)
+  expect(await git('-C', conflict.worktreePath, 'status', '--porcelain')).toBe('')
+  for (const tree of [first,next,conflict]) await removeWorktree(repo,tree)
+})
+
+it('reports an invalid draft and preserves pre-existing staged and unstaged work on refusal', async () => {
+  await writeFile(join(repo, 'file'), 'original')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'dirty-draft', worktrees)
+  const path = info.worktreePath
+  await expect(stageReviewedDraft(path, 'missing-draft')).rejects.toThrow('无法续接草稿 missing-draft')
+  expect(await git('-C', path, 'status', '--porcelain')).toBe('')
+  await writeFile(join(path, 'file'), 'staged')
+  await git('-C', path, 'add', 'file')
+  await writeFile(join(path, 'file'), 'unstaged')
+  await expect(stageReviewedDraft(path, 'HEAD')).rejects.toThrow('续接草稿需要干净的工作树')
+  expect(await git('-C', path, 'show', ':file')).toBe('staged')
+  expect(await readFile(join(path, 'file'), 'utf8')).toBe('unstaged')
+})
+
+it('preserves an ignored file when squash exits 1 without an index conflict', async () => {
+  await writeFile(join(repo, '.gitignore'), 'local.txt\n')
+  await commitAll(repo, 'initial')
+  const draft = await createWorktree(repo, 'ignored-file', worktrees)
+  await writeFile(join(draft.worktreePath, 'local.txt'), 'from draft')
+  await git('-C', draft.worktreePath, 'add', '-f', 'local.txt')
+  await commitAll(draft.worktreePath, 'track local.txt')
+  const base = await git('rev-parse', 'HEAD')
+  await writeFile(join(repo, 'local.txt'), 'keep local copy')
+  await expect(stageReviewedDraft(repo, draft.branch)).rejects.toThrow('无法续接草稿')
+  expect(await readFile(join(repo, 'local.txt'), 'utf8')).toBe('keep local copy')
+  expect(await git('rev-parse', 'HEAD')).toBe(base)
+  expect(await git('status', '--porcelain')).toBe('')
+})
+
+it('refuses dirty or switched base branches and aborts a conflicting merge', async () => {
+  await writeFile(join(repo, 'shared'), 'base')
+  await commitAll(repo, 'initial')
+  const info = await createWorktree(repo, 'conflict', worktrees)
+  await writeFile(join(info.worktreePath, 'shared'), 'task')
+  await commitAll(info.worktreePath, 'task')
+  await writeFile(join(repo, 'untracked'), 'keep')
+  await expect(mergeWorktree(repo, info)).rejects.toThrow('未提交')
+  await rm(join(repo, 'untracked'))
+  await git('switch', '-c', 'other')
+  await expect(mergeWorktree(repo, info)).rejects.toThrow('main')
+  await git('switch', 'main')
+  await writeFile(join(repo, 'shared'), 'base change')
+  await commitAll(repo, 'conflicting edit')
+  const head = await git('rev-parse', 'HEAD')
+  await expect(mergeWorktree(repo, info)).rejects.toBeInstanceOf(MergeConflictError)
+  expect(await git('rev-parse', 'HEAD')).toBe(head)
+  expect(await git('status', '--porcelain')).toBe('')
+  expect(await readFile(join(repo, 'shared'), 'utf8')).toBe('base change')
+  await expect(git('rev-parse', '--verify', 'MERGE_HEAD')).rejects.toThrow()
+  await removeWorktree(repo, info)
+})
+
+it('explains empty repositories and detached HEAD in Chinese', async () => {
+  await expect(createWorktree(repo, 'empty', worktrees)).rejects.toThrow('没有任何提交')
+  await writeFile(join(repo, 'seed'), 'seed')
+  await commitAll(repo, 'initial')
+  await git('switch', '--detach')
+  await expect(createWorktree(repo, 'detached', worktrees)).rejects.toThrow('分离 HEAD')
+})
+
+it('allocates distinct stable worktree directories for projects with the same folder name', async () => {
+  const other = join(dir, 'elsewhere', 'sample repo')
+  await mkdir(other, {recursive:true})
+  await exec('git', ['init','-b','main'], {cwd:other})
+  const first = await prepareWorktree(repo, 'job-1', worktrees, 'main')
+  const next = await prepareWorktree(repo, 'job-2', worktrees, 'main')
+  const foreign = await prepareWorktree(other, 'job-3', worktrees, 'main')
+  expect(dirname(next.worktreePath)).toBe(dirname(first.worktreePath))
+  expect(dirname(foreign.worktreePath)).not.toBe(dirname(first.worktreePath))
+})

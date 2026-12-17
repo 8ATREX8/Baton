@@ -1,0 +1,25 @@
+node_modules/
+out/
+dist/
+*.log
+.baton-worktrees/
+.tmp-test/
+/workspace/
+
+# Personal Baton data and local credentials
+release/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+connections.json
+jobs.json
+baton.sqlite
+baton.sqlite-wal
+baton.sqlite-shm
+baton.sqlite-journal
+/settings.json

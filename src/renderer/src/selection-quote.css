@@ -1,0 +1,50 @@
+/* Floating quick-quote toolbar shown above text selected inside the conversation transcript. */
+.selection-quote-bar {
+  position: fixed;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-ui);
+  white-space: nowrap;
+}
+.selection-quote-bar.above { transform: translate(-50%, -100%); }
+.selection-quote-bar.below { transform: translate(-50%, 0); }
+.selection-quote-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.selection-quote-bar button .icon { color: var(--accent-text); flex: none; }
+.selection-quote-bar button:hover:not(:disabled),
+.selection-quote-bar button:focus-visible:not(:disabled) {
+  background: var(--hover);
+  color: var(--accent-text);
+  outline: none;
+}
+.selection-quote-bar button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.selection-quote-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection-quote-bar button { transition: none; }
+}

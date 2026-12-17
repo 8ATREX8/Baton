@@ -1,0 +1,21 @@
+name: Feature request
+description: Share a sanitized feature request
+body:
+  - type: markdown
+    attributes:
+      value: Omit credentials and personal data. Follow SECURITY.md for vulnerabilities.
+  - type: textarea
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: true

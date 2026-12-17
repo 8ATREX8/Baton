@@ -1,0 +1,22 @@
+.connection-budgets { display: grid; gap: 14px; container: budgets / inline-size; }
+.budget-heading, .budget-protection { display: flex; gap: 9px; align-items: center; }
+.budget-heading h3 { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.budget-heading small { margin-left: auto; flex-shrink: 0; }
+.budget-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; padding: 4px 0; }
+.budget-field { display: grid; align-content: start; gap: 6px; font-size: 13px; color: var(--text-2); }
+.budget-card .budget-field input[type=number] {
+  width: 100%; min-width: 0; color: var(--text); background: var(--surface);
+  border-color: var(--line-strong); font-variant-numeric: tabular-nums;
+}
+.budget-card .budget-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.budget-field progress { width: 100%; height: 5px; accent-color: var(--accent); }
+.budget-card small, .budget-help { font-size: 12px; color: var(--muted); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.budget-help, .budget-help p { margin: 0; }
+.budget-protection { flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; row-gap: 4px; }
+.budget-protection label.check { margin: 0; cursor: pointer; }
+.budget-alert { padding: 6px 10px; color: var(--warn); background: var(--warn-soft); border-radius: 7px; font-size: 13px; }
+@container budgets (max-width: 460px) {
+  .budget-fields { grid-template-columns: 1fr; }
+  .budget-heading { flex-wrap: wrap; }
+  .budget-heading small { margin-left: 0; }
+}

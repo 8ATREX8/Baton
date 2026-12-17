@@ -1,0 +1,14 @@
+.new-project-dialog {
+  width: min(420px, 90vw);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.new-project-dialog::backdrop { background: var(--mask); }
+.new-project-dialog .modal-body { gap: 8px; }
+.new-project-dialog label { font-size: 13px; font-weight: 600; }
+.new-project-dialog input { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: inherit; }
+.new-project-dialog p { margin: 0; overflow-wrap: anywhere; }

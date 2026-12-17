@@ -1,0 +1,215 @@
+/* Reasoning effort popover aligned with Baton's .ui-menu / PermissionModePicker aesthetic.
+   Uses only semantic theme tokens from styles.css so all palettes in light and dark stay legible. */
+
+.ui-menu.reasoning-effort-pop {
+  width: min(284px, calc(100vw - 16px));
+  min-width: 0;
+  max-width: none;
+  padding: 12px 14px 10px;
+}
+
+.reasoning-effort-heading {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reasoning-effort-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.reasoning-effort-top strong {
+  flex: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.reasoning-effort-value {
+  max-width: 68%;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reasoning-effort-model {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reasoning-effort-body {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.reasoning-effort-slider-wrap {
+  display: flex;
+  align-items: center;
+  padding: 2px 1px;
+}
+
+.reasoning-effort-body input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.reasoning-effort-body input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--effort-progress, 0%),
+    var(--line-strong) var(--effort-progress, 0%),
+    var(--line-strong) 100%
+  );
+}
+
+.reasoning-effort-body input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.reasoning-effort-body input[type="range"]:hover::-webkit-slider-thumb {
+  background: var(--accent-hover);
+  transform: scale(1.08);
+}
+
+.reasoning-effort-body input[type="range"]:focus-visible {
+  outline: none;
+}
+
+.reasoning-effort-body input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent);
+}
+
+.reasoning-effort-body input[type="range"]::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+}
+
+.reasoning-effort-body input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.reasoning-effort-body input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.reasoning-effort-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--effort-cols, 2), minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.reasoning-effort-steps[data-many="true"] {
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+}
+
+.ui-menu.reasoning-effort-pop .reasoning-effort-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.ui-menu.reasoning-effort-pop .reasoning-effort-steps button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-menu.reasoning-effort-pop .reasoning-effort-steps button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.ui-menu.reasoning-effort-pop .reasoning-effort-steps button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ui-menu.reasoning-effort-pop .reasoning-effort-steps button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent-text);
+  border-color: var(--accent-soft);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent-soft);
+  font-weight: 600;
+}
+
+.reasoning-effort-foot {
+  display: block;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reasoning-effort-body input[type="range"]::-webkit-slider-thumb,
+  .reasoning-effort-body input[type="range"]::-moz-range-thumb,
+  .ui-menu.reasoning-effort-pop .reasoning-effort-steps button {
+    transition: none;
+  }
+}

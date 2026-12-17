@@ -1,0 +1,66 @@
+{
+  "version": "v2",
+  "generatedAt": "2026-11-24T14:51:18.628Z",
+  "datasets": [{ "id": "v2_Semi_Private", "displayName": "ARC-AGI-2", "url": "" }],
+  "evaluations": [
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "openai-gpt-6-2-sol-max", "modelDisplayName": "GPT-6.2 Sol (Max)",
+      "modelType": "CoT", "modelGroup": "openai-gpt-6-2-sol",
+      "modelReleaseDate": "2026-11-17T00:00:00.000Z", "providerId": "OpenAI",
+      "providerDisplayName": "OpenAI", "providerColor": "#1e93ffff",
+      "score": 0.8583333333333333, "costPerTask": 0.2610862833333335,
+      "resultsUrl": "/results/openai-gpt-6-2-sol", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "openai-gpt-6-2-sol-xhigh", "modelDisplayName": "GPT-6.2 Sol (XHigh)",
+      "modelType": "CoT", "modelGroup": "openai-gpt-6-2-sol",
+      "modelReleaseDate": "2026-11-17T00:00:00.000Z", "providerId": "OpenAI",
+      "providerDisplayName": "OpenAI", "providerColor": "#1e93ffff",
+      "score": 0.8583333333333333, "costPerTask": 0.17421611666666667,
+      "resultsUrl": "/results/openai-gpt-6-2-sol", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "o3-mini-2025-01-31-low", "modelDisplayName": "o3-mini (Low)",
+      "modelType": "CoT", "modelGroup": "o3-mini",
+      "modelReleaseDate": "2025-01-31T00:00:00.000Z", "providerId": "OpenAI",
+      "providerDisplayName": "OpenAI", "providerColor": "#1e93ffff",
+      "score": 0, "costPerTask": 0.0623, "resultsUrl": "", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "gpt-4o-2024-11-20", "modelDisplayName": "GPT-4o",
+      "modelType": "Base LLM", "modelGroup": null,
+      "modelReleaseDate": "2024-11-20T00:00:00.000Z", "providerId": "OpenAI",
+      "providerDisplayName": "OpenAI", "providerColor": "#1e93ffff",
+      "score": 0, "costPerTask": 0.08, "resultsUrl": "", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "NVARC_2025", "modelDisplayName": "NVARC",
+      "modelType": "Custom", "modelGroup": "Kaggle",
+      "modelReleaseDate": "2024-11-03T00:00:00.000Z", "providerId": "ARC Prize 2025",
+      "providerDisplayName": "ARC Prize 2025", "providerColor": "#ff841cff",
+      "score": 0.2764, "costPerTask": 0.2, "resultsUrl": "", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "o3-pro-2025-06-10-high", "modelDisplayName": "o3-Pro (High)",
+      "modelType": "CoT + Synthesis", "modelGroup": "o3-pro",
+      "modelReleaseDate": "2025-06-10T00:00:00.000Z", "providerId": "OpenAI",
+      "providerDisplayName": "OpenAI", "providerColor": "#1e93ffff",
+      "score": 0.0486, "costPerTask": 7.5516, "resultsUrl": "", "display": true
+    },
+    {
+      "datasetId": "v2_Semi_Private", "datasetDisplayName": "ARC-AGI-2",
+      "modelId": "poetiq-arc-agi-gemini-3-d_v1", "modelDisplayName": "Gemini 3 Pro (Refinement)",
+      "modelType": "Refinement", "modelGroup": "",
+      "modelReleaseDate": "2025-12-04T00:00:00.000Z", "providerId": "poetiq",
+      "providerDisplayName": "Poetiq", "providerColor": "#ffffff",
+      "score": 0.54, "costPerTask": 30.568, "resultsUrl": "", "display": true,
+      "displayLabel": false
+    }
+  ]
+}

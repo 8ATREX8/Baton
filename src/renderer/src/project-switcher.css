@@ -1,0 +1,42 @@
+/* Quick project switcher: a command-palette sheet near the top of the window. */
+.ps-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: flex-start;
+  padding: min(12vh, 96px) 16px 16px; background: rgba(10, 10, 20, .28);
+}
+.ps {
+  display: flex; flex-direction: column; width: min(640px, 100%); max-height: min(560px, 100%); overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+}
+.ps-search { display: flex; align-items: center; gap: 9px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.ps-search input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 14px; }
+.ps-search kbd, .ps-hint { font: 11px 'Cascadia Mono', Consolas, monospace; color: var(--muted); }
+.ps-search kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; }
+.ps-list { flex: 1; min-height: 0; margin: 0; padding: 6px; overflow: auto; list-style: none; }
+.ps-heading { padding: 8px 10px 4px; font-size: 11.5px; color: var(--muted); }
+.ps-row { position: relative; display: flex; align-items: center; gap: 2px; border-radius: 7px; }
+.ps-row.active { background: var(--hover); }
+.ps-row.current::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--accent);
+}
+.ps-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 8px 6px 8px 10px; text-align: left; color: var(--text); }
+.ps-main > .icon { flex: none; color: var(--warn); }
+.ps-row.missing .ps-main > .icon, .ps-row.missing b { color: var(--muted); }
+.ps-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.ps-text b { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-text small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px 10px; flex: none; max-width: 46%; font-size: 11.5px; color: var(--muted); }
+.ps-running { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-text); font-weight: 600; }
+.ps-running i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s infinite; }
+.ps-warn { color: var(--warn); }
+.ps-current { display: inline-flex; align-items: center; gap: 3px; flex: none; color: var(--accent-text); font-size: 11.5px; font-weight: 600; }
+.ps-act { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 6px; color: var(--muted); opacity: 0; }
+.ps-row:hover .ps-act, .ps-row.active .ps-act, .ps-act:focus-visible, .ps-act.on { opacity: 1; }
+.ps-act:hover { background: var(--surface-2); color: var(--text); }
+.ps-act.on { color: var(--accent-text); }
+.ps-act:last-child { margin-right: 6px; }
+.ps-empty { padding: 22px 14px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.ps-foot { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.ps-hint { margin-left: auto; }
+@media (max-width: 640px) { .ps-hint { display: none; } .ps-meta { max-width: 40%; } }
+
+/* Sidebar project card: the whole name opens the switcher. */

@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cleans up every reviewed draft when the last executor is cancelled and leaves no candidate on the integration branch 1`] = `
+{
+  "job": "planning → running → cancelled",
+  "x": "waiting → running → verifying → running → cancelled",
+  "x/1": "executing → checking → reviewing → rejected → rejected:failed",
+  "x/2": "executing → executing:cancelled",
+}
+`;

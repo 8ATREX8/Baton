@@ -1,0 +1,78 @@
+/* The /btw side-question panel rendered inside the right-hand Workbench `'btw'` tab.
+   Every colour is a theme token from styles.css, so all palettes in light and dark follow along. */
+
+.btw-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface);
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.btw-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.btw-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.btw-title .icon { flex-shrink: 0; color: var(--accent); }
+.btw-title b { font-weight: 600; white-space: nowrap; }
+.btw-title small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); }
+.btw-model { margin-inline-start: auto; min-width: 0; max-width: 44%; padding: 2px 8px; border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent-text); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btw-icon { flex-shrink: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-2);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.btw-icon:hover, .btw-icon:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+
+.btw-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3) 14px; }
+.btw-empty { margin: 2px 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.65; }
+.btw-turn { display: flex; flex-direction: column; gap: 6px; }
+.btw-q { align-self: flex-end; max-width: 88%; margin: 0; padding: 7px 11px; border-radius: var(--r-md); background: var(--bubble-user-bg);
+  color: var(--text); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.btw-a { min-width: 0; color: var(--text); }
+.btw-a .md { font-size: var(--fs-sm); line-height: 1.65; }
+.btw-a .md > :first-child { margin-top: 0; }
+.btw-a .md > :last-child { margin-bottom: 0; }
+.btw-tools { display: flex; justify-content: flex-end; margin-top: 2px; }
+.btw-link { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-sm); color: var(--text-2); font-size: var(--fs-xs);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.btw-link:hover:not(:disabled), .btw-link:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+.btw-link:disabled { opacity: .5; cursor: default; }
+
+.btw-pending { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-2); font-size: var(--fs-xs); }
+.btw-pending .btw-link { margin-inline-start: auto; }
+.btw-pulse { display: inline-flex; gap: 3px; }
+.btw-pulse i { width: 5px; height: 5px; border-radius: 50%; background: var(--running); animation: btw-pulse 1.2s ease-in-out infinite; }
+.btw-pulse i:nth-child(2) { animation-delay: .15s; }
+.btw-pulse i:nth-child(3) { animation-delay: .3s; }
+@keyframes btw-pulse { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1); } }
+
+.btw-error { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: var(--r-md); background: var(--bad-soft); color: var(--bad); font-size: var(--fs-xs); }
+.btw-error > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.btw-error .btw-link { color: var(--bad); }
+.btw-stopped { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); }
+
+.btw-input { flex-shrink: 0; display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px 10px 14px; border-top: 1px solid var(--line); background: var(--surface); }
+.btw-input textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 150px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md);
+  outline: 0; resize: vertical; background: var(--surface-2); color: var(--text); font: inherit; line-height: 1.5; }
+.btw-input textarea:focus { border-color: var(--accent); background: var(--surface); }
+.btw-input textarea::placeholder { color: var(--muted); }
+.btw-send { flex-shrink: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent);
+  transition: background-color var(--dur-fast) var(--ease); }
+.btw-send:hover:not(:disabled) { background: var(--accent-hover); }
+.btw-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btw-send:disabled { background: var(--surface-3); color: var(--muted); cursor: default; }
+.btw-send.stop { background: var(--surface-3); color: var(--text); }
+.btw-send.stop:hover { background: var(--line-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btw-pulse i { animation: none; opacity: .7; }
+}

@@ -1,0 +1,131 @@
+/* Host repository context drawer (RepoContextDrawer), composer context row, chat web search chip
+   and turn metadata badges. Semantic tokens from styles.css only — no hardcoded colours. */
+
+.composer-context-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+}
+.composer-context-row > .composer-context { flex: 1 1 auto; min-width: 0; margin: 0; }
+
+.composer-bar .web-search-chip.unsupported:disabled { opacity: .62; color: var(--muted); }
+.composer-bar .web-search-chip.unsupported:disabled .ui-chip-value { color: var(--muted); font-weight: 400; }
+
+.repo-ctx { position: relative; flex: none; }
+.repo-ctx-toggle {
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--text-2); font-size: var(--fs-xs); white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.repo-ctx-toggle:hover, .repo-ctx-toggle:focus-visible { border-color: var(--line-strong); color: var(--text); outline: none; }
+.repo-ctx-toggle.on, .repo-ctx-toggle.attached { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.repo-ctx-badge {
+  padding: 0 6px; border-radius: var(--r-pill); background: var(--surface); color: var(--accent-text);
+  font-size: 10.5px; line-height: 16px; font-weight: 600;
+}
+
+.repo-ctx-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: flex; flex-direction: column;
+  width: min(500px, calc(100vw - 32px)); max-height: min(72vh, 620px);
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+  background: var(--surface); box-shadow: var(--shadow); color: var(--text); font-size: var(--fs-sm);
+}
+.repo-ctx.align-left .repo-ctx-panel { left: 0; right: auto; }
+.repo-ctx.embedded { display: flex; flex: 1; min-width: 0; min-height: 0; }
+.repo-ctx.embedded .repo-ctx-panel {
+  position: static; flex: 1; width: auto; min-width: 0; max-height: none;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+.repo-ctx.embedded .repo-ctx-modes { flex-wrap: wrap; border-radius: var(--r-md); }
+
+.repo-ctx-head {
+  flex: none; display: flex; align-items: center; gap: 8px; padding: 9px 8px 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.repo-ctx-head > b { font-weight: 600; }
+.repo-ctx-time { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.repo-ctx-close { margin-left: auto; }
+
+.repo-ctx-controls {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+}
+.repo-ctx-control-label { color: var(--text-2); font-size: var(--fs-xs); font-weight: 600; }
+.repo-ctx-modes { display: inline-flex; padding: 2px; border-radius: var(--r-pill); background: var(--surface-3); gap: 2px; }
+.repo-ctx-modes button {
+  padding: 3px 10px; border-radius: var(--r-pill); color: var(--text-2); font-size: var(--fs-xs);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.repo-ctx-modes button:hover:not(.on):not(:disabled) { color: var(--text); }
+.repo-ctx-modes button.on { background: var(--surface); color: var(--accent-text); font-weight: 600; box-shadow: var(--shadow-sm); }
+.repo-ctx-modes button:disabled { opacity: .55; cursor: default; }
+.repo-ctx-modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.repo-ctx-attach-disabled { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.repo-ctx-attach-note { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.45; }
+.repo-ctx-remote-preview { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); font-size: var(--fs-xs); cursor: pointer; }
+
+.repo-ctx-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+  gap: 12px; padding: 12px 14px;
+}
+.repo-ctx-error {
+  margin: 0; padding: 6px 9px; border-radius: var(--r-sm);
+  background: var(--bad-soft); color: var(--bad); font-size: var(--fs-xs); line-height: 1.55; overflow-wrap: anywhere;
+}
+.repo-ctx-warn {
+  display: grid; gap: 4px; padding: 7px 10px; border-radius: var(--r-sm);
+  background: var(--attention-soft); color: var(--attention); font-size: var(--fs-xs); line-height: 1.55;
+}
+.repo-ctx-warn p { margin: 0; overflow-wrap: anywhere; }
+
+.repo-ctx-section { display: grid; gap: 5px; }
+.repo-ctx-section h4 {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px;
+  margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--text-2);
+}
+.repo-ctx-section h4 small { font-weight: 400; color: var(--muted); }
+.repo-ctx-kv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; line-height: 1.5; }
+.repo-ctx-branch {
+  padding: 1px 7px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text);
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+}
+.repo-ctx-sha { font-size: 11.5px; color: var(--accent-text); }
+.repo-ctx-subject { color: var(--text); overflow-wrap: anywhere; }
+.repo-ctx-meta { margin: 0; color: var(--text-2); font-size: var(--fs-xs); line-height: 1.5; }
+.repo-ctx-paths { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.repo-ctx-paths code { font-size: 11.5px; }
+.repo-ctx-commits, .repo-ctx-prs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.repo-ctx-commits li { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-xs); line-height: 1.5; }
+.repo-ctx-commits code { flex: none; color: var(--accent-text); font-size: 11.5px; }
+.repo-ctx-commits span { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.repo-ctx-prs li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px;
+  padding: 4px 7px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-xs); line-height: 1.45;
+}
+.repo-ctx-pr-num { font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.repo-ctx-pr-draft {
+  padding: 0 5px; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text-2); font-size: 10.5px;
+}
+.repo-ctx-pr-title { color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
+.repo-ctx-pr-ref { color: var(--muted); font-size: 11px; }
+.repo-ctx-empty, .repo-ctx-hint { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.55; }
+
+.repo-ctx-foot {
+  flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+  padding: 9px 14px; border-top: 1px solid var(--line);
+}
+
+.repo-ctx-attached { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 12px 2px; }
+
+.turn-meta-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent-text); font-size: 11px; line-height: 18px; font-weight: 500;
+}
+
+@container chat-pane (max-width: 860px) {
+  .chat-header .repo-ctx { margin-left: auto; }
+  .chat-header .repo-ctx + .memory { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repo-ctx-toggle, .repo-ctx-modes button { transition: none; }
+}

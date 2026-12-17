@@ -1,0 +1,76 @@
+/* The project folder's Git state on the 改动 page (RepoGitPanel): a one-line summary that opens to the staged,
+   unstaged, untracked and conflicted files and the stashes. It sits between the merge bar and the round's
+   changes, never grows past part of the page, and scrolls inside. Colours are theme tokens only. */
+
+.rg { flex: none; display: flex; flex-direction: column; min-height: 0; margin: var(--sp-2) var(--sp-3) 0;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-xs); color: var(--text-2); }
+.rg.open { max-height: min(56vh, 480px); }
+.rg.attention { border-color: var(--attention); }
+.rg.attention:not(.open) { background: var(--attention-soft); }
+
+.rg-head { flex: none; display: flex; align-items: center; gap: 2px; min-width: 0; padding-right: 4px; }
+.rg-toggle { flex: 1 1 auto; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; padding: 6px 10px; text-align: left; color: inherit;
+  border-radius: var(--r-md); transition: background-color var(--dur-fast) var(--ease); }
+.rg-toggle:hover, .rg-toggle:focus-visible { background: var(--hover); outline: none; }
+.rg-caret { flex: none; color: var(--muted); transform: rotate(-90deg); transition: transform var(--dur-fast) var(--ease); }
+.rg-toggle[aria-expanded=true] .rg-caret { transform: none; }
+.rg-toggle b { flex: none; font-weight: 600; color: var(--text); }
+.rg-branch { flex: none; max-width: 40%; padding: 0 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2);
+  font: 11px/18px 'Cascadia Mono', Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-counts { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rg.attention .rg-counts { color: var(--attention); }
+
+.rg-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-2);
+  padding: 2px var(--sp-2) var(--sp-2); border-top: 1px solid var(--line); }
+.rg-body > .wb-notice { margin: 6px 4px; }
+.rg-error { margin: 6px 4px 0; padding: 6px 9px; border-radius: var(--r-sm); background: var(--bad-soft); color: var(--bad); line-height: 1.55; overflow-wrap: anywhere; }
+.rg-warning { display: flex; align-items: flex-start; gap: 7px; margin-top: 6px; padding: 7px 9px; border-radius: var(--r-sm);
+  background: var(--attention-soft); color: var(--attention); line-height: 1.55; }
+.rg-warning .icon { flex: none; margin-top: 2px; }
+.rg-warning p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.rg-warning b { font-weight: 600; }
+.rg-warning code { font-size: 11px; }
+.rg-clean { display: flex; align-items: center; gap: 6px; margin: 8px 4px 2px; color: var(--text-2); }
+.rg-clean .icon { color: var(--ok); }
+
+.rg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 6px; }
+.rg-toolbar > span { flex: 1 1 auto; min-width: 0; color: var(--muted); }
+.rg-note { flex: 1 1 160px; min-width: 0; height: 24px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); font: inherit; outline: none; }
+.rg-note:focus { border-color: var(--accent); }
+
+.rg-group { display: flex; flex-direction: column; min-width: 0; }
+.rg-group-head { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 4px; }
+.rg-group-head b { font-weight: 600; color: var(--text); }
+.rg-group-head small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rg-group.warn .rg-group-head b { color: var(--attention); }
+.rg-group.bad .rg-group-head b { color: var(--bad); }
+.rg-group-actions { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.rg-hint { margin: 0 4px 4px; color: var(--muted); line-height: 1.5; }
+.rg-group ul { margin: 0; padding: 0; list-style: none; }
+
+.rg-row { border-radius: var(--r-sm); }
+.rg-row.on { background: var(--surface-2); }
+.rg-line { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.rg-file { flex: 1 1 auto; display: flex; align-items: center; gap: 7px; min-width: 0; padding: 4px; border-radius: var(--r-sm); text-align: left; color: var(--text-2); }
+button.rg-file:hover, button.rg-file:focus-visible { background: var(--hover); outline: none; }
+.rg-name { min-width: 0; overflow: hidden; }
+.rg-actions { flex: none; display: inline-flex; gap: 3px; opacity: .7; transition: opacity var(--dur-fast) var(--ease); }
+.rg-row:hover .rg-actions, .rg-row:focus-within .rg-actions, .rg-row.on .rg-actions { opacity: 1; }
+.rg-actions .wb-btn, .rg-group-actions .wb-btn, .rg-toolbar .wb-btn { height: 22px; padding: 0 7px; font-size: 11px; }
+.rg-blocking { flex: none; padding: 0 6px; border-radius: var(--r-pill); background: var(--bad-soft); color: var(--bad); font-size: 10.5px; line-height: 16px; }
+
+.rg-stashes li.rg-stash { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 3px 4px; }
+.rg-stash code { flex: none; font-size: 11px; color: var(--muted); }
+.rg-stash-message { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.rg-stash small { flex: none; color: var(--muted); }
+
+.rg-diff { margin: 2px 0 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); overflow: hidden; }
+.rg-diff-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 0 8px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.rg-diff-head small { color: var(--muted); }
+.rg-diff .wb-notice { margin: 8px 10px; }
+.rg-lines { max-height: 260px; overflow: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-toggle, .rg-caret, .rg-actions { transition: none; }
+}

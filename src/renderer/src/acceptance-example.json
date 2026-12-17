@@ -1,0 +1,78 @@
+[
+  {
+    "key": "settings",
+    "title": "勾选、保存与重开",
+    "status": "passed",
+    "delivery": "模型连接设置",
+    "steps": "只选 low，保存并重开注册表，再比较可用项。",
+    "rejectWhen": "勾选丢失或 high 自动启用。",
+    "protocols": [
+      "codex-cli",
+      "claude-cli",
+      "gemini-cli",
+      "antigravity-cli",
+      "jsonl-cli",
+      "openai-api",
+      "anthropic-api"
+    ],
+    "evidence": "示例设置重开后保持一致。"
+  },
+  {
+    "key": "gemini-return",
+    "title": "Gemini 目录暂缺后恢复",
+    "status": "passed",
+    "delivery": "Gemini 目录刷新",
+    "steps": "移走已选 low，刷新、保存重开；恢复原目录 ID，再刷新。",
+    "rejectWhen": "暂缺项仍可派或回来后丢失选择。",
+    "protocols": [
+      "gemini-cli"
+    ],
+    "evidence": "示例目录恢复后选项可用。"
+  },
+  {
+    "key": "new-dispatch",
+    "title": "新任务首派及改派",
+    "status": "unverified",
+    "delivery": "使用该路由的交付",
+    "steps": "创建新任务，在适配器核对首派和改派的目标与推理参数。",
+    "rejectWhen": "调用未选档或发送错误参数。",
+    "protocols": [],
+    "evidence": "尚未取得两次派发记录。"
+  },
+  {
+    "key": "follow-up",
+    "title": "旧会话追问的模型身份",
+    "status": "rejected",
+    "delivery": "旧会话及其共享身份解析",
+    "steps": "保存 nova/high 会话，停用 high，上架并勾选独立字面模型 nova@high，再重开追问。",
+    "rejectWhen": "确认前调用新品，或允许同族调档仍漏调。",
+    "protocols": [
+      "openai-api"
+    ],
+    "evidence": "示例请求误投字面 nova@high 一次。"
+  },
+  {
+    "key": "resume",
+    "title": "旧自动任务续跑",
+    "status": "rejected",
+    "delivery": "自动续跑及依赖其结果的交付",
+    "steps": "保存只有 nova@high 的名单，停用后把同连接同派单档的 beta 加入策略，再重开续跑。",
+    "rejectWhen": "原授权允许候补却没有发出执行调用。",
+    "protocols": [
+      "受控执行适配器"
+    ],
+    "evidence": "示例适配器未收到续跑请求。"
+  },
+  {
+    "key": "dual",
+    "title": "双审只补缺票",
+    "status": "passed",
+    "delivery": "同候选双审签核",
+    "steps": "保存首席票，停用空席模型，重开同一候选并补验收。",
+    "rejectWhen": "重调首席、复用旧 SHA 票或未取得第二票就放行。",
+    "protocols": [
+      "受控评审"
+    ],
+    "evidence": "示例复核仅重试缺失的一票。"
+  }
+]

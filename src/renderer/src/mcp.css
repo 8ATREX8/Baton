@@ -1,0 +1,63 @@
+/* Settings → MCP 工具. Theme tokens only, so every palette in light and dark follows; tones use data-tone
+   rather than the global .ok/.check classes. */
+
+.mcp-panel { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mcp-panel code, .mcp-panel .mono { font-family: var(--font-mono); font-size: 12px; }
+
+.mcp-summary { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); font-size: 12.5px; line-height: 1.55; }
+.mcp-summary[data-tone=ok] { background: var(--ok-soft); color: var(--ok); }
+.mcp-summary[data-tone=warn] { background: var(--attention-soft); color: var(--attention); }
+.mcp-connections { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.mcp-connections li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-2); padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-sm); }
+.mcp-connections b { font-weight: 600; }
+.mcp-conn-note { flex-basis: 100%; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+
+.mcp-pill { padding: 0 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2); font-size: 11px; line-height: 18px; white-space: nowrap; }
+.mcp-connections .mcp-pill { background: var(--surface); }
+.mcp-pill[data-tone=ok] { background: var(--ok-soft); color: var(--ok); }
+.mcp-pill[data-tone=warn] { background: var(--attention-soft); color: var(--attention); }
+.mcp-pill[data-tone=bad] { background: var(--bad-soft); color: var(--bad); }
+.mcp-pill[data-tone=off] { background: var(--surface-2); color: var(--muted); }
+.mcp-pill[data-transport] { background: var(--accent-soft); color: var(--accent-text); font-family: var(--font-mono); }
+.mcp-warn { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--attention-soft); color: var(--attention); font-size: 12.5px; line-height: 1.55; }
+.mcp-env-item { display: inline-flex; align-items: center; gap: 4px; }
+.mcp-env-pill { padding: 0 5px; border-radius: var(--r-pill); font-size: 10.5px; line-height: 16px; white-space: nowrap; }
+.mcp-env-pill[data-tone=ok] { background: var(--ok-soft); color: var(--ok); }
+.mcp-env-pill[data-tone=warn] { background: var(--attention-soft); color: var(--attention); }
+.mcp-env-pill[data-tone=bad] { background: var(--bad-soft); color: var(--bad); }
+
+.mcp-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.mcp-toolbar-actions { display: inline-flex; flex-wrap: wrap; gap: var(--sp-2); }
+.mcp-toolbar .btn { display: inline-flex; align-items: center; gap: 4px; }
+.mcp-notice { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ok-soft); color: var(--ok); font-size: 12.5px; line-height: 1.55; }
+.mcp-notice + .mcp-notice { background: var(--attention-soft); color: var(--attention); }
+.mcp-error { margin: 0; padding: 6px 10px; border-radius: var(--r-sm); background: var(--bad-soft); color: var(--bad); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.mcp-error ul { margin: 4px 0 0; padding-left: 18px; }
+
+.mcp-import textarea { width: 100%; resize: vertical; font-size: 12px; line-height: 1.55; }
+.mcp-form .field small { font-size: 11.5px; }
+.mcp-choice { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
+.mcp-form-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+.mcp-empty { margin: 0; }
+
+.mcp-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.mcp-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; }
+.mcp-row + .mcp-row { border-top: 1px solid var(--line); }
+.mcp-row[data-enabled=false] b, .mcp-row[data-enabled=false] .mcp-row-target { color: var(--muted); }
+.mcp-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); }
+.mcp-row-head b { font-weight: 600; font-size: var(--fs-sm); }
+.mcp-row-actions { display: inline-flex; gap: var(--sp-3); margin-left: auto; }
+.mcp-row-target { color: var(--text-2); overflow-wrap: anywhere; }
+.mcp-row small { font-size: 11.5px; }
+
+/* A small on/off switch over a real checkbox, so keyboard and screen readers get the native control. */
+.mcp-switch { position: relative; display: inline-flex; flex: none; width: 30px; height: 18px; cursor: pointer; }
+.mcp-switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.mcp-switch span { width: 100%; height: 100%; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: background var(--dur-fast) var(--ease); }
+.mcp-switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--muted); transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.mcp-switch input:checked + span { background: var(--accent); box-shadow: none; }
+.mcp-switch input:checked + span::after { transform: translateX(12px); background: var(--on-accent); }
+.mcp-switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -1,0 +1,52 @@
+/* Base components. Every colour, size and duration here comes from the tokens in styles.css,
+   so both themes and reduced motion follow without rules of their own. */
+
+/* ---------- Kbd ---------- */
+.ui-kbd { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
+.ui-kbd kbd { min-width: 18px; padding: 0 4px; font: inherit; font-family: var(--font-ui); font-size: 11px; line-height: 16px; text-align: center;
+  color: var(--muted); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); }
+
+/* ---------- StatusIcon ---------- */
+.ui-status { display: inline-flex; flex: none; line-height: 0; color: var(--muted); }
+.ui-status.passed { color: var(--ok); }
+.ui-status.running { color: var(--running); }
+.ui-status.failed { color: var(--bad); }
+.ui-status.attention { color: var(--attention); }
+.ui-status.running svg { animation: ui-status-spin calc(var(--dur-base) * 5) linear infinite; }
+@keyframes ui-status-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ui-status.running svg { animation: none; } }
+
+/* ---------- Chip ---------- */
+.ui-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; padding: 3px 10px; border-radius: var(--r-pill);
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); font-size: var(--fs-xs); line-height: var(--lh-ui); white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.ui-chip:hover:not(:disabled), .ui-chip[aria-expanded="true"] { background: var(--surface-3); color: var(--text); }
+.ui-chip[aria-pressed="true"] { border-color: var(--accent); }
+.ui-chip-label { color: var(--muted); }
+.ui-chip-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 500; }
+.ui-chip-chevron { color: var(--muted); }
+.ui-chip.mode { border-color: transparent; background: var(--accent-soft); color: var(--accent-text); }
+.ui-chip.mode .ui-chip-value, .ui-chip.mode .ui-chip-label, .ui-chip.mode .ui-chip-chevron { color: var(--accent-text); }
+.ui-chip.attention { border-color: transparent; background: var(--attention-soft); color: var(--attention); }
+.ui-chip.attention .ui-chip-value, .ui-chip.attention .ui-chip-label { color: var(--attention); }
+.ui-chip.running { border-color: transparent; background: var(--running-soft); color: var(--accent-text); }
+.ui-chip.running .ui-chip-value, .ui-chip.running .ui-chip-label { color: var(--accent-text); }
+
+/* ---------- Menu ---------- */
+.ui-menu-wrap { position: relative; display: inline-flex; flex: none; max-width: 100%; }
+.ui-menu { position: absolute; z-index: 16; width: max-content; min-width: 180px; max-width: min(300px, 80vw); max-height: 52vh; overflow-y: auto;
+  padding: var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); text-align: left; font-size: var(--fs-sm); }
+.ui-menu.top-start, .ui-menu.top-end { bottom: calc(100% + 6px); }
+.ui-menu.bottom-start, .ui-menu.bottom-end { top: calc(100% + 6px); }
+.ui-menu.top-start, .ui-menu.bottom-start { left: 0; }
+.ui-menu.top-end, .ui-menu.bottom-end { right: 0; }
+.ui-menu-heading { padding: 6px 8px 4px; color: var(--text-2); font-size: var(--fs-xs); font-weight: 600; }
+.ui-menu button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; padding: 6px 8px; border-radius: var(--r-sm); text-align: left; }
+.ui-menu button:hover:not(:disabled), .ui-menu button:focus-visible { background: var(--surface-2); outline-offset: -2px; }
+.ui-menu button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.ui-menu kbd { min-width: 18px; text-align: center; font: inherit; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+.ui-menu-text { flex: 1; min-width: 0; }
+.ui-menu-text b, .ui-menu-text small { display: block; }
+.ui-menu-text b { font-weight: 500; }
+.ui-menu-text small { margin-top: 2px; color: var(--text-2); font-size: 11px; line-height: var(--lh-ui); }

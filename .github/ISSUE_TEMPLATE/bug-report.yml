@@ -1,0 +1,21 @@
+name: Bug report
+description: Share a sanitized bug report
+body:
+  - type: markdown
+    attributes:
+      value: Omit credentials and personal data. Follow SECURITY.md for vulnerabilities.
+  - type: textarea
+    attributes:
+      label: Environment and version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

@@ -1,0 +1,385 @@
+/* Model Settings overview inside Settings -> 模型设置.
+   Uses dedicated .model-overview-* classes so ConnectionModelList's editor styles stay untouched.
+   Every colour, radius and duration comes from semantic tokens in styles.css. */
+
+.model-overview {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* ---------- Search bar ---------- */
+.model-overview-search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.model-overview-search:hover {
+  border-color: var(--line-strong);
+}
+
+.model-overview-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.model-overview-search-icon {
+  flex: none;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.model-overview-search input[type="search"] {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  outline: none;
+}
+
+.model-overview-search input[type="search"]::placeholder {
+  color: var(--muted);
+}
+
+.model-overview-search input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.model-overview-search-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.model-overview-search-clear:hover,
+.model-overview-search-clear:focus-visible {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.model-overview-empty {
+  padding: 20px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.model-overview-notice {
+  padding: 7px 12px;
+  border-radius: var(--r-md);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 12.5px;
+}
+
+/* ---------- Connection cards ---------- */
+.model-overview-list {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.model-overview-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.model-overview-card:hover {
+  border-color: var(--line-strong);
+}
+
+.model-overview-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 13px 15px;
+}
+
+.model-overview-head .agent-avatar {
+  flex: none;
+}
+
+.model-overview-identity {
+  flex: 1 1 130px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.model-overview-identity strong {
+  display: block;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.model-overview-identity small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+
+.model-overview-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.model-overview-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.model-overview-stat b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.model-overview-stat.active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.model-overview-stat.active b {
+  color: var(--accent-text);
+}
+
+.model-overview-config {
+  flex: none;
+}
+
+/* ---------- Collapsible catalog inside card ---------- */
+.model-overview-fold {
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.model-overview-fold-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  user-select: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.model-overview-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.model-overview-fold-summary:hover,
+.model-overview-fold-summary:focus-visible {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.model-overview-caret {
+  flex: none;
+  color: var(--muted);
+  transform: rotate(-90deg);
+  transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.model-overview-fold[open] > .model-overview-fold-summary .model-overview-caret,
+.connections-chart[open] > .connections-chart-summary .model-overview-caret {
+  transform: rotate(0deg);
+  color: var(--text-2);
+}
+
+/* ---------- Model rows ---------- */
+.model-overview-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.model-overview-rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.model-overview-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-width: 0;
+  padding: 9px 15px;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.model-overview-row:hover,
+.model-overview-row:focus-visible {
+  background: var(--surface-2);
+}
+
+.model-overview-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-overview-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.model-overview-badge.dispatch {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.model-overview-badge.manual {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.model-overview-row:hover .model-overview-badge.manual,
+.model-overview-row:focus-visible .model-overview-badge.manual {
+  background: var(--surface-3);
+}
+
+.model-overview-badge.off {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.model-overview-row-arrow {
+  flex: none;
+  color: var(--muted);
+  transform: rotate(-90deg);
+  opacity: 0.7;
+  transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+
+.model-overview-row:hover .model-overview-row-arrow,
+.model-overview-row:focus-visible .model-overview-row-arrow {
+  color: var(--text-2);
+  opacity: 1;
+  transform: rotate(-90deg) translateY(2px);
+}
+
+/* ---------- ARC-AGI-2 collapsible card ---------- */
+.connections-chart {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.connections-chart:hover {
+  border-color: var(--line-strong);
+}
+
+.connections-chart-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 11px 15px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  user-select: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.connections-chart-summary::-webkit-details-marker {
+  display: none;
+}
+
+.connections-chart-summary:hover,
+.connections-chart-summary:focus-visible {
+  background: var(--surface-2);
+}
+
+.connections-chart-summary small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.connections-chart-body {
+  border-top: 1px solid var(--line);
+}
+
+.connections-chart-body > .oct-card {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-overview-search,
+  .model-overview-search-clear,
+  .model-overview-card,
+  .model-overview-fold-summary,
+  .model-overview-caret,
+  .model-overview-row,
+  .model-overview-row-arrow,
+  .connections-chart,
+  .connections-chart-summary {
+    transition: none;
+  }
+}

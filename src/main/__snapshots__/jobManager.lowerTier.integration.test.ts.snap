@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`runs one signed lower-tier Git attempt (pass) on the saved Astra draft without changing the normal ladder 1`] = `
+{
+  "job": "planning → running → failed → running → review",
+  "system": "waiting → running → verifying → running → verifying → running → verifying → failed → waiting → running → verifying → passed",
+  "system/1": "executing → checking → reviewing → rejected → rejected:failed",
+  "system/2": "executing → checking → reviewing → rejected → rejected:failed",
+  "system/3": "executing → checking → reviewing → rejected → rejected:failed",
+  "system/4": "executing → checking → reviewing → integrating → integrated:passed",
+}
+`;

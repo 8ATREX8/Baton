@@ -1,0 +1,241 @@
+{
+  "sha": "d41b2897b26059c5598c7db24e0b46cb0460736c",
+  "data": {
+    "models": [
+      {
+        "id": "hy4",
+        "name": "Hy4",
+        "vendor": "Tencent",
+        "effort": "high",
+        "agent": "CodeBuddy Code"
+      },
+      {
+        "id": "gpt-6-2-astra",
+        "name": "GPT 6.2 Astra",
+        "vendor": "OpenAI",
+        "effort": "xhigh",
+        "agent": "Codex"
+      }
+    ],
+    "tasks": [
+      {
+        "key": "reason",
+        "name": "数学推理",
+        "tasks": [
+          {
+            "key": "formal-proof",
+            "name": "形式化证明题",
+            "category": "reason"
+          },
+          {
+            "key": "math-olympiad",
+            "name": "数学竞赛原创试题",
+            "category": "reason"
+          }
+        ]
+      },
+      {
+        "key": "algo",
+        "name": "性能优化",
+        "tasks": [
+          {
+            "key": "raytracing",
+            "name": "光线追踪渲染加速",
+            "category": "algo"
+          },
+          {
+            "key": "circuit",
+            "name": "数字电路仿真器加速",
+            "category": "algo"
+          }
+        ]
+      },
+      {
+        "key": "battle",
+        "name": "算法对抗",
+        "tasks": [
+          {
+            "key": "conquest",
+            "name": "攻城略地",
+            "category": "battle"
+          }
+        ]
+      },
+      {
+        "key": "spatial",
+        "name": "空间推理",
+        "tasks": [
+          {
+            "key": "luban",
+            "name": "鲁班锁拆解",
+            "category": "spatial"
+          }
+        ]
+      },
+      {
+        "key": "drawing",
+        "name": "几何建模",
+        "tasks": [
+          {
+            "key": "drawing",
+            "name": "机械结构重建",
+            "category": "drawing"
+          }
+        ]
+      },
+      {
+        "key": "interact",
+        "name": "复杂交互应用",
+        "tasks": [
+          {
+            "key": "ae-editor",
+            "name": "AE风味动效设计编辑器",
+            "category": "interact"
+          }
+        ]
+      },
+      {
+        "key": "game",
+        "name": "游戏设计与开发",
+        "tasks": [
+          {
+            "key": "tower-defense",
+            "name": "动态路由塔防",
+            "category": "game"
+          }
+        ]
+      },
+      {
+        "key": "physics",
+        "name": "物理模拟",
+        "tasks": [
+          {
+            "key": "jelly-tank",
+            "name": "果冻冲击与造浪水槽",
+            "category": "physics"
+          }
+        ]
+      },
+      {
+        "key": "visual",
+        "name": "视觉设计与渲染",
+        "tasks": [
+          {
+            "key": "harbor",
+            "name": "太阳雨渔港3D渲染",
+            "category": "visual"
+          },
+          {
+            "key": "starship",
+            "name": "星际战舰编队",
+            "category": "visual"
+          }
+        ]
+      },
+      {
+        "key": "system",
+        "name": "系统架构与实现",
+        "tasks": [
+          {
+            "key": "nested-os",
+            "name": "操作系统嵌套",
+            "category": "system"
+          }
+        ]
+      }
+    ],
+    "scores": {
+      "updated": "2026-11-19",
+      "order": [
+        "gpt-6-2-astra",
+        "hy4"
+      ],
+      "scores": {
+        "gpt-6-2-astra": {
+          "status": "ranked",
+          "done": 13,
+          "total": 84,
+          "categories": {
+            "reason": 100,
+            "algo": 80.8,
+            "battle": 99,
+            "spatial": 79.5,
+            "drawing": 85.1,
+            "interact": 80.2,
+            "game": 79.4,
+            "physics": 76,
+            "visual": 84.2,
+            "system": 75.8
+          },
+          "tasks": {
+            "formal-proof": 100,
+            "math-olympiad": 100,
+            "raytracing": 97,
+            "circuit": 64.7,
+            "conquest": 99,
+            "luban": 79.5,
+            "drawing": 85.1,
+            "ae-editor": 80.2,
+            "tower-defense": 79.4,
+            "jelly-tank": 76,
+            "harbor": 86.8,
+            "starship": 81.7,
+            "nested-os": 75.8
+          },
+          "cost": {
+            "cny": 38,
+            "tasks": 13,
+            "basis": "subscription"
+          }
+        },
+        "hy4": {
+          "status": "ranked",
+          "done": 13,
+          "total": 27,
+          "categories": {
+            "reason": 0,
+            "algo": 23.7,
+            "battle": 8.3,
+            "spatial": 0,
+            "drawing": 4.7,
+            "interact": 28.3,
+            "game": 61.3,
+            "physics": 31.4,
+            "visual": 62.8,
+            "system": 49.9
+          },
+          "tasks": {
+            "formal-proof": 0,
+            "math-olympiad": 0,
+            "raytracing": 35,
+            "circuit": 12.4,
+            "conquest": 8.3,
+            "luban": 0,
+            "drawing": 4.7,
+            "ae-editor": 28.3,
+            "tower-defense": 61.3,
+            "jelly-tank": 31.4,
+            "harbor": 71.4,
+            "starship": 54.2,
+            "nested-os": 49.9
+          },
+          "cost": {
+            "cny": 60.9,
+            "tasks": 13,
+            "basis": "subscription"
+          }
+        }
+      }
+    },
+    "zeros": {
+      "reasons": {
+        "formal-proof": {
+          "hy4": {
+            "kind": "none",
+            "zh": "只留下两份查询求和写法、收敛定义等用法的试验脚本，时间耗在检索现成定理和推敲思路上；八道题均未写出正式定理，没有任何可核验的证明。"
+          }
+        }
+      }
+    }
+  }
+}

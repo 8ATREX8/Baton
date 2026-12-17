@@ -1,0 +1,61 @@
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm.cmd ci
+      - run: npm.cmd run typecheck
+      - run: npm.cmd run check:oss
+      - run: npm.cmd run test:unit
+      - run: npm.cmd run test:ui
+      # Allow time for Windows process-tree cleanup in the integration fixtures.
+      - run: npm.cmd run test:integration
+        env:
+          VITEST_MAX_WORKERS: '4'
+          # The Windows profile temp directory can use an 8.3 path alias.
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+      - run: npx.cmd electron-vite build
+      - run: npm.cmd run package:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          if-no-files-found: error
+          path: |
+            release/*.zip
+            release/SHA256SUMS.txt
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+      - name: Publish verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = Get-Item Baton-*.zip
+          $digest = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content SHA256SUMS.txt -Raw).Trim() -cne "$digest  $($zip.Name)") { throw 'Checksum mismatch' }
+          gh release create "$env:GITHUB_REF_NAME" $zip.Name SHA256SUMS.txt --verify-tag --generate-notes --repo "$env:GITHUB_REPOSITORY"

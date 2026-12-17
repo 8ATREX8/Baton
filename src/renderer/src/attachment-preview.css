@@ -1,0 +1,65 @@
+/* Centered preview of one file (picture, PDF, text, table) and the clickable attachment cards that open it.
+   Theme tokens only, so every palette in light and dark follows; tones use data-tone. */
+
+.doc-preview-backdrop { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 28px;
+  background: var(--mask); animation: doc-preview-fade var(--dur-fast) var(--ease); }
+.doc-preview { display: flex; flex-direction: column; width: min(1040px, 100%); max-height: min(86vh, 900px); min-height: 0;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); overflow: hidden; }
+/* A PDF viewer needs real height; anything else, including a PDF that could not be shown, takes the room its
+   content needs, up to the same limit. */
+.doc-preview:has(.doc-preview-frame) { height: min(86vh, 900px); }
+@keyframes doc-preview-fade { from { opacity: 0; } }
+
+.doc-preview-bar { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); }
+.doc-preview-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 600; font-size: var(--fs-md); }
+.doc-preview-tag { flex: none; padding: 0 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 11px; line-height: 20px; }
+.doc-preview-size { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.doc-preview-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+.doc-preview-actions .btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; font-size: 12.5px; }
+
+.doc-preview-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+.doc-preview-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--surface-2); }
+.doc-preview-image { flex: 1; min-height: 0; display: grid; place-items: center; padding: 18px; overflow: auto; }
+.doc-preview-image img { max-width: 100%; max-height: calc(min(86vh, 900px) - 100px); object-fit: contain; border-radius: var(--r-sm);
+  background: var(--surface); box-shadow: var(--shadow-sm); }
+.doc-preview-scroll { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; }
+.doc-preview-text { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.doc-preview-table { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.doc-preview-table th, .doc-preview-table td { padding: 5px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-wrap; }
+.doc-preview-table th { position: sticky; top: -12px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+.doc-preview-table td { background: var(--surface); color: var(--text-2); }
+
+.doc-preview-note { margin: 12px 16px; padding: 7px 10px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.doc-preview-scroll > .doc-preview-note { margin: 0 0 10px; }
+.doc-preview-note[data-tone=bad] { background: var(--bad-soft); color: var(--bad); }
+.doc-preview-note[data-tone=warn] { background: var(--attention-soft); color: var(--attention); }
+.doc-preview-note[data-tone=ok] { background: var(--ok-soft); color: var(--ok); }
+
+.doc-preview-info { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 28px 44px; text-align: center; color: var(--muted); }
+.doc-preview-info b { color: var(--text); font-size: var(--fs-md); overflow-wrap: anywhere; }
+.doc-preview-info small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.doc-preview-info p { max-width: 46ch; margin: 6px 0 0; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+
+/* Attachment cards: the body opens the preview, the × stays a separate target. */
+.chat-attachment-open { display: flex; align-items: center; gap: 8px; min-width: 0; margin: -5px -4px -5px -8px; padding: 5px 4px 5px 8px;
+  border: 0; border-radius: 8px 0 0 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+.chat-attachment-open:hover .chat-attachment-info b { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.chat-attachment-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.chat-attachment:has(.chat-attachment-open:hover) { border-color: var(--line-strong); background: var(--hover); }
+.chat-attachment-open img { width: 34px; height: 34px; border-radius: 5px; object-fit: cover; }
+
+/* The workbench Files page embeds PDFs too. */
+.cf-preview .doc-preview-frame { min-height: 520px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.cf-preview .doc-preview-note { margin: 0 0 8px; }
+.cf-pdf { display: flex; flex-direction: column; gap: 8px; }
+.cf-pdf-bar { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 12px; }
+.cf-pdf-bar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 600; }
+.cf-pdf-bar .cf-actions { margin-left: auto; }
+
+@media (max-width: 640px) {
+  .doc-preview-backdrop { padding: 10px; }
+  .doc-preview-bar { flex-wrap: wrap; }
+  .doc-preview-actions { margin-left: 0; width: 100%; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .doc-preview-backdrop { animation: none; } }

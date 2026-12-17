@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`publishes only a checked independent commit and resumes the pinned rejected draft after restarting 1`] = `
+{
+  "bad": "waiting → running → verifying → running → verifying → running → verifying → failed → waiting → running → verifying → passed",
+  "bad/1": "executing → checking → reviewing → rejected → rejected:failed",
+  "bad/2": "executing → checking → reviewing → rejected → rejected:failed",
+  "bad/3": "executing → checking → reviewing → rejected → rejected:failed",
+  "bad/4": "executing → checking → reviewing → integrating → integrated:passed",
+  "child": "waiting → blocked → waiting → running → verifying → passed",
+  "child/1": "executing → checking → reviewing → integrating → integrated:passed",
+  "docs": "waiting → running → verifying → passed",
+  "docs/1": "executing → checking → reviewing → integrating → integrated:passed",
+  "good": "waiting → running → verifying → passed",
+  "good/1": "executing → checking → reviewing → integrating → integrated:passed",
+  "job": "planning → running → failed → running → review → merged",
+}
+`;

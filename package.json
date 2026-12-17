@@ -1,0 +1,67 @@
+{
+  "name": "baton",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop multi-model AI coding orchestrator with Git worktree isolation, three-way dry-run merge, and adaptive routing across CLI and API providers",
+  "license": "MIT",
+  "homepage": "https://github.com/8ATREX8/Baton#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/8ATREX8/Baton.git"
+  },
+  "bugs": {
+    "url": "https://github.com/8ATREX8/Baton/issues"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "electron",
+    "git-worktree",
+    "multi-model",
+    "orchestrator",
+    "claude",
+    "codex",
+    "openai",
+    "anthropic",
+    "ollama"
+  ],
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "node scripts/baton-launch.mjs",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "check:oss": "node scripts/check-oss-hygiene.mjs",
+    "test": "vitest run --maxWorkers=4 --testTimeout=15000",
+    "test:unit": "vitest run --pool=threads --no-cache --no-fsModuleCache --configLoader native --config scripts/vitest.unit.mjs --exclude \"**/*.integration.test.*\"",
+    "test:integration": "vitest run --maxWorkers=4 --testTimeout=15000 .integration.test.",
+    "test:ui": "vitest run --pool=threads --no-cache --no-fsModuleCache src/renderer/src",
+    "smoke": "tsx scripts/smoke.ts",
+    "replay:dispatch": "tsx scripts/replay-dispatch.ts",
+    "package:win": "node scripts/package-windows.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "mermaid": "^12.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "45.3.4",
+    "electron-vite": "^6.0.0",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "productName": "Baton"
+}

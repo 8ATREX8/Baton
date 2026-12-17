@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm.cmd ci
+      - run: npm.cmd run typecheck
+      - run: npm.cmd run check:oss
+      - run: npm.cmd run test:unit
+      - run: npm.cmd run test:ui
+      # Allow time for Windows process-tree cleanup in the integration fixtures.
+      - run: npm.cmd run test:integration
+        env:
+          VITEST_MAX_WORKERS: '4'
+          # The Windows profile temp directory can use an 8.3 path alias.
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+      - run: npx.cmd electron-vite build

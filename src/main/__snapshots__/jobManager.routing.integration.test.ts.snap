@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`finishes a recorded project merge after restart without merging the revision twice (JSON) 1`] = `
+{
+  "job": "planning → running → review → merged",
+  "x": "waiting → running → verifying → passed",
+  "x/1": "executing → checking → reviewing → integrating → integrated:passed",
+}
+`;
+
+exports[`finishes a recorded project merge after restart without merging the revision twice (SQLite) 1`] = `
+{
+  "job": "planning → running → review → merged",
+  "x": "waiting → running → verifying → passed",
+  "x/1": "executing → checking → reviewing → integrating → integrated:passed",
+}
+`;
+
+exports[`restarts on the same candidate, bills every review call and retries only the missing vote (JSON) 1`] = `
+{
+  "dependent": "waiting → blocked → waiting → running → verifying → passed",
+  "dependent/1": "executing → checking → reviewing → integrating → integrated:passed",
+  "job": "planning → running → failed → running → review",
+  "x": "waiting → running → verifying → failed → waiting → running → verifying → passed",
+  "x/1": "executing → checking → reviewing → reviewing:failed → reviewing → integrating → integrated:passed",
+}
+`;
+
+exports[`restarts on the same candidate, bills every review call and retries only the missing vote (SQLite) 1`] = `
+{
+  "dependent": "waiting → blocked → waiting → running → verifying → passed",
+  "dependent/1": "executing → checking → reviewing → integrating → integrated:passed",
+  "job": "planning → running → failed → running → review",
+  "x": "waiting → running → verifying → failed → waiting → running → verifying → passed",
+  "x/1": "executing → checking → reviewing → reviewing:failed → reviewing → integrating → integrated:passed",
+}
+`;

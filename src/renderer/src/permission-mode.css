@@ -1,0 +1,45 @@
+.permission-hint { display: flex; align-items: baseline; gap: 5px; margin: 0; padding: 0 12px 8px; color: var(--text-2); font-size: 12px; }
+.permission-hint svg { align-self: flex-start; margin-top: 2px; flex: none; }
+.permission-web-badge { display: inline-flex; align-items: center; justify-content: center; color: var(--accent-text); flex: none; }
+.permission-web-section { display: flex; flex-direction: column; }
+.permission-menu-sep { height: 1px; margin: var(--sp-1) 4px; background: var(--line); }
+.permission-web-heading { display: flex; align-items: center; gap: 5px; }
+.permission-web-note { display: flex; align-items: flex-start; gap: 6px; margin: 2px 4px 4px; padding: 6px 8px; border-radius: var(--r-sm);
+  background: var(--surface-2); color: var(--text-2); font-size: 11.5px; line-height: 1.45; white-space: normal; }
+.permission-web-note .icon { flex: none; margin-top: 2px; color: var(--muted); }
+/* Notes under a composer: one box owns the outer spacing, each note takes its own line. */
+.composer-notes { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0 12px 8px; color: var(--text-2); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.composer-notes > * { margin: 0; }
+.discussion-url-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.discussion-url-note > span, .discussion-url-note > [role="alert"] { flex-basis: 100%; }
+.discussion-url-note select { max-width: 100%; }
+.composer-notes .permission-hint { padding: 0; }
+.composer-note-check { display: flex; align-items: flex-start; gap: 6px; width: fit-content; max-width: 100%; cursor: pointer; }
+.composer-note-check input { flex: none; margin: 2px 0 0; }
+.composer-note-check span { min-width: 0; }
+/* Approval requests sit inside the turn that raised them; amber marks them as waiting on the user. */
+.approval-queue { display: grid; gap: 6px; }
+.approval-card, .plan-card { padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line); color: var(--text); background: var(--surface); font-size: 13px; overflow-wrap: anywhere; }
+.approval-card { border-color: var(--attention); background: var(--attention-soft); outline: none; }
+.approval-card:focus-visible, .approval-card:focus { outline: none; box-shadow: 0 0 0 2px var(--attention); }
+.approval-card header, .plan-card header { display: flex; align-items: center; gap: 7px; }
+.approval-card header svg { color: var(--attention); }
+.approval-actor, .approval-dir, .plan-card header code { font-size: 12px; color: var(--text-2); margin: 4px 0; }
+.approval-card pre { margin: 6px 0; max-height: 18vh; overflow: auto; white-space: pre-wrap; border-radius: 6px; padding: 7px; background: var(--surface); }
+.approval-card > code { background: var(--surface); }
+.approval-keys { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--text-2); font-size: var(--fs-xs); }
+.approval-keys .ui-kbd { margin-left: 6px; }
+.approval-keys .ui-kbd:first-child { margin-left: 0; }
+.approval-done { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-2); font-size: var(--fs-xs); }
+.approval-done .icon { color: var(--ok); }
+.approval-done.deny .icon { color: var(--bad); }
+.approval-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.approval-buttons select { border: 1px solid var(--line); border-radius: 5px; padding: 3px; }
+.task-item .approval-count, .plan-baseline, .permission-outside { background: var(--attention-soft); color: var(--attention); }
+.task-item .approval-count { flex: none; padding: 1px 5px; font-size: 11px; border-radius: 4px; }
+.permission-outside { padding: 7px 9px; border-radius: 6px; margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+.permission-outside ul { margin: 3px 0; padding-inline-start: 18px; }
+.plan-card header { justify-content: space-between; margin-bottom: 5px; }
+.plan-card ol { padding-inline-start: 22px; }
+.plan-card li { margin-block: 6px; }
+.plan-baseline { padding: 6px 9px; border-radius: 5px; }

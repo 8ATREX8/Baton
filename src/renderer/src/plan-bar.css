@@ -1,0 +1,36 @@
+/* The dispatch plan bar over the follow-up box (PlanBar): one quiet line while a dispatch round runs, opening to a
+   short checklist of its subtasks. It sits in the footer's flow, under the /btw card and over the drafts and composer.
+   Colours are theme tokens only; identity colours appear just as a thin bar and a faint chip. */
+
+.plan-bar { margin: 0 14px var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+  font-size: var(--fs-xs); color: var(--text-2); overflow: hidden; }
+.plan-bar.open { border-color: var(--line-strong); }
+
+.plan-bar-head { display: flex; align-items: center; min-width: 0; }
+.plan-bar-toggle { flex: 1 1 auto; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; padding: 5px 10px;
+  text-align: left; color: inherit; transition: background-color var(--dur-fast) var(--ease); }
+.plan-bar-toggle:hover, .plan-bar-toggle:focus-visible { background: var(--hover); outline: none; }
+.plan-bar-caret { flex: none; color: var(--muted); transform: rotate(-90deg); transition: transform var(--dur-fast) var(--ease); }
+.plan-bar-toggle[aria-expanded=true] .plan-bar-caret { transform: none; }
+.plan-bar-meter { flex: none; width: 64px; }
+.plan-bar-progress { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.plan-bar-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.plan-bar-open { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-right: 4px; padding: 3px 8px;
+  border-radius: var(--r-sm); color: var(--muted); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.plan-bar-open:hover, .plan-bar-open:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+
+.plan-bar-list { margin: 0; padding: 4px; list-style: none; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--line); }
+.plan-bar-item { position: relative; display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-width: 0;
+  padding: 4px 8px 4px 11px; border-radius: var(--r-sm); text-align: left; color: var(--text-2); }
+.plan-bar-item:hover, .plan-bar-item:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+.plan-bar-item.member::before { content: ''; position: absolute; left: 3px; top: 5px; bottom: 5px; width: 3px; border-radius: 3px;
+  background: var(--member-color); opacity: .75; }
+.plan-bar-item .tt-num { flex: none; }
+.plan-bar-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.plan-bar-item .member-chip { flex: 0 1 auto; max-width: 30%; }
+.plan-bar-item .tt-state { flex: none; font-size: 11px; }
+.plan-bar-item .tt-time { flex: none; min-width: 34px; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-bar-toggle, .plan-bar-caret, .plan-bar-open { transition: none; }
+}

@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`repairs the rejected Astra draft on Astra after Sol and never runs the lower-ranked Luna 1`] = `
+{
+  "job": "planning → running → review",
+  "system": "waiting → running → verifying → running → verifying → running → verifying → passed",
+  "system/1": "executing → checking → reviewing → rejected → rejected:failed",
+  "system/2": "executing → checking → reviewing → rejected → rejected:failed",
+  "system/3": "executing → checking → reviewing → integrating → integrated:passed",
+}
+`;

@@ -1,0 +1,38 @@
+.soul-team-dialog.modal {
+  color: var(--text);
+  padding: 0;
+  border: 1px solid var(--line);
+  width: min(720px, 92vw);
+  overflow-wrap: anywhere;
+}
+.soul-team-dialog::backdrop { background: var(--mask); }
+.soul-team-dialog .modal-body > * { flex: none; }
+.soul-team-dialog h4 { margin: 0; }
+.soul-team-entry { border-block: 1px solid var(--line); padding-block: 16px; }
+.soul-team-form { display: grid; gap: 10px; margin-top: 12px; }
+.soul-team-form button { justify-self: start; }
+.soul-team-form span, .soul-team-dialog p, .soul-team-row span {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.soul-team-form textarea, .soul-team-note input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  padding: 8px 10px;
+}
+.soul-team-form textarea { margin-top: 6px; resize: vertical; }
+.soul-team-row { border-top: 1px solid var(--line); padding-block: 10px; margin-top: 10px; }
+.soul-team-row .check { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.soul-team-row b { color: var(--accent-text); background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
+.soul-team-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: 10px; margin-top: 6px; }
+@media (max-width: 560px) {
+  .soul-team-note { grid-template-columns: 1fr; }
+}

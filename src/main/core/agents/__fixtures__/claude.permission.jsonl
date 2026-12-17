@@ -1,0 +1,3 @@
+{"type":"control_request","request_id":"test-edit","request":{"subtype":"can_use_tool","tool_name":"Edit","input":{"file_path":"receipt.txt","old_string":"alpha","new_string":"beta","replace_all":false}}}
+{"type":"control_response","response":{"subtype":"success","request_id":"test-edit","response":{"behavior":"allow","updatedInput":{"file_path":"receipt.txt","old_string":"alpha","new_string":"beta","replace_all":false}}}}
+{"type":"control_response","response":{"subtype":"success","request_id":"test-edit","response":{"behavior":"deny","message":"用户拒绝了写入文件 receipt.txt"}}}

@@ -1,0 +1,197 @@
+/* ---------- 讨论投票 · conversation: summary strip over a full-width reader ---------- */
+/* One column that never grows past the conversation: wide content scrolls inside its own block. */
+.consensus-response { grid-template-columns: minmax(0, 1fr); }
+.consensus-response > * { min-width: 0; }
+.op-panel { display: grid; gap: 10px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.op-strip { display: grid; gap: 8px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); align-items: stretch; }
+.op-card {
+  display: grid; grid-template-rows: auto auto 1fr; gap: 4px; min-width: 0; padding: 8px 10px; text-align: left;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: 12px; line-height: 1.45;
+  transition: border-color .12s, background .12s;
+}
+.op-card:hover { border-color: var(--line-strong); }
+.op-card.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.op-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.op-card-head, .op-card-meta { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.op-name { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+.op-effort { flex: none; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 10.5px; line-height: 16px; }
+.op-card-meta { flex-wrap: wrap; gap: 2px 8px; color: var(--muted); font-size: 11px; }
+.op-card.bad .op-card-meta > span:nth-child(2) { color: var(--bad); }
+.op-card.ok .op-card-meta > span:nth-child(2) { color: var(--ok); }
+.op-preview {
+  min-width: 0; color: var(--text-2); overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.op-card.bad .op-preview { color: var(--bad); }
+.op-preview .tt-live { display: flex; }
+.op-conf { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.op-conf-bar { display: inline-block; width: 34px; height: 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.op-conf-bar b { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+
+.op-reader { min-width: 0; display: grid; gap: 8px; }
+.op-reader-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.op-reader-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 220px; }
+.op-reader-title b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13.5px; }
+.op-reader-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; color: var(--muted); font-size: 12px; }
+.op-usage { font-variant-numeric: tabular-nums; }
+.op-reader-tools { display: flex; gap: 6px; margin-left: auto; }
+.op-reader-body { min-width: 0; line-height: 1.7; }
+.op-reader-body .md { min-width: 0; }
+.op-reader-body .activity { margin: 2px 0; }
+.op-reason { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+.op-reason summary { cursor: pointer; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.op-reason[open] summary { margin-bottom: 4px; }
+/* Long code scrolls inside its own block, never the conversation. */
+.op-panel .md-code, .ds-col .md-code { max-width: 100%; }
+.op-panel .md-code pre, .ds-col .md-code pre { overflow-x: auto; }
+
+@media (prefers-reduced-motion: reduce) { .op-card { transition: none; } }
+
+/* ---------- 讨论投票 · workbench 讨论 page ---------- */
+.tt-bar i.off { background: var(--muted); opacity: .5; }
+.ds-overview .tt-counts { gap: 4px 10px; }
+.ds-overview-time { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.ds-snapshot { display: inline-flex; align-items: center; gap: 4px; font-family: 'Cascadia Mono', Consolas, monospace; }
+.ds-tree .tt-row.lead { font-size: 12px; }
+.ds-tree .tt-detail .turn-action { justify-self: start; margin-top: 6px; }
+.ds-tree .tt-detail > p { margin: 6px 0 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.ds-error { margin: 0 12px 6px; font-size: 12px; }
+
+/* ---------- 讨论投票 · workbench 结论 page ---------- */
+.ds-summary { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+.ds-toolbar { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 0; min-height: 8px; }
+.ds-full { display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+.ds-scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 12px; display: grid; gap: 12px; align-content: start; }
+.ds-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.ds-table th { text-align: left; font-weight: 600; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ds-table th:nth-child(2), .ds-table th:nth-child(3) { width: 64px; }
+.ds-table th:first-child { width: 32%; }
+.ds-table td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 0; overflow: hidden; }
+.ds-model, .ds-state { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ds-model span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-stance { color: var(--text-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-stance .tt-live { display: flex; }
+.ds-synthesis { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; line-height: 1.7; }
+.ds-note { margin: 0; color: var(--warn); font-size: 12px; }
+.ds-actions {
+  position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px;
+  border-top: 1px solid var(--line); background: var(--surface);
+}
+.ds-compare { flex: 1; min-height: 0; display: grid; gap: 10px; padding: 8px 12px 12px; }
+.ds-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ds-col.bad { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.ds-col header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.ds-col header > b { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12.5px; }
+.ds-col-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--muted); }
+.ds-col-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px 12px; font-size: 13px; line-height: 1.7; }
+.ds-col-body .activity { margin: 2px 0; }
+.ds-col-body h4 { margin: 12px 0 4px; padding-top: 8px; border-top: 1px dashed var(--line-strong); font-size: 12.5px; color: var(--text-2); }
+
+/* ---------- 讨论投票 · workbench 文件 page: files the participants read or named ---------- */
+.ds-refs { flex: none; margin: 8px 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); font-size: 12px; }
+.ds-refs summary { cursor: pointer; padding: 6px 10px; font-weight: 600; color: var(--text-2); }
+.ds-refs summary small { margin-left: 4px; color: var(--muted); font-weight: 400; }
+.ds-refs ul { list-style: none; margin: 0; padding: 0 4px 6px; max-height: 168px; overflow: auto; }
+.ds-refs li button { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; padding: 3px 6px; border-radius: 5px; text-align: left; color: var(--text); }
+.ds-refs li button:hover { background: var(--hover); }
+.ds-refs li .icon { flex: none; color: var(--muted); }
+.ds-ref-path { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: rtl; text-align: left;
+  font-family: 'Cascadia Mono', Consolas, monospace; font-size: 11.5px; }
+.ds-ref-tags { flex: none; display: inline-flex; align-items: center; gap: 4px; max-width: 45%; min-width: 0; }
+.ds-ref-tags i { flex: none; white-space: nowrap; font-style: normal; padding: 0 5px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 10.5px; line-height: 16px; }
+.ds-ref-tags i.cited { background: var(--ok-soft); color: var(--ok); }
+.ds-ref-tags small { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+
+/* ---------- Wave 3C · participant identity colours (memberIdentity.ts) ----------
+   Three quiet touches only: a 3px bar, a tinted name or chip, and the border of the card or column in focus.
+   Avatars keep their own colours and no fill goes past the -soft tint. */
+.op-card { position: relative; }
+.op-card.member::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--member-color);
+}
+.op-card.member.on { border-color: var(--member-color); background: var(--member-bg); box-shadow: inset 0 0 0 1px var(--member-color); }
+.op-card.member.on .op-name { color: color-mix(in srgb, var(--member-color) 60%, var(--text)); }
+.op-card.excluded:not(.on) { opacity: .72; }
+.op-excluded { padding: 0 6px; border-radius: var(--r-pill); border: 1px dashed var(--line-strong); color: var(--muted); font-size: 10.5px; line-height: 15px; }
+.op-reader.member .op-reader-title { position: relative; padding-left: 9px; }
+.op-reader.member .op-reader-title::before {
+  content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; border-radius: 3px; background: var(--member-color);
+}
+.ds-table tr.member > td:first-child { box-shadow: inset 3px 0 0 var(--member-color); padding-left: 9px; }
+.ds-col.member { border-top: 3px solid var(--member-color); }
+
+/* ---------- 聚焦 / 同屏并排 and the summary picks ---------- */
+.op-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.op-pick-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.op-include { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.op-include input { margin: 0; accent-color: var(--accent); }
+.op-include:has(input:disabled) { cursor: default; color: var(--muted); }
+.op-columns { display: grid; gap: 10px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; }
+.op-col {
+  display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  transition: opacity var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.op-col.member { border-top: 3px solid var(--member-color); }
+.op-col.on { border-color: var(--member-color, var(--accent)); box-shadow: 0 0 0 1px var(--member-color, var(--accent)); }
+.op-columns:has(.op-col.on) .op-col:not(.on) { opacity: .82; }
+.op-col.excluded:not(.on) { opacity: .7; }
+.op-col-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.op-col-title { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; padding: 2px 4px; margin-left: -4px; border-radius: var(--r-sm); text-align: left; color: var(--text); }
+.op-col-title:hover { background: var(--hover); }
+.op-col-title b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12.5px; }
+.op-col.on .op-col-title b { color: color-mix(in srgb, var(--member-color, var(--text)) 60%, var(--text)); }
+.op-col-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--muted); font-size: 11.5px; }
+.op-col-body { min-width: 0; padding: 8px 10px 10px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.op-col-body .activity { margin: 2px 0; }
+.op-col-foot { display: grid; gap: 6px; padding: 0 10px 10px; justify-items: start; }
+.op-pick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 7px 10px; border-radius: var(--r-md);
+  background: var(--attention-soft); color: var(--attention); font-size: 12px; line-height: 1.55; }
+.op-pick-bar > span { flex: 1 1 220px; min-width: 0; }
+.op-pick-bar .icon { flex: none; }
+
+/* ---------- point-blank follow-ups to one participant ---------- */
+.op-followups { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--line-strong); display: grid; gap: 10px; }
+.op-fu { display: grid; gap: 4px; min-width: 0; }
+.op-fu-q { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 5px 9px; border-radius: var(--r-md); background: var(--bubble-user-bg);
+  color: var(--text); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.op-fu-q .icon { flex: none; margin-top: 3px; color: var(--muted); }
+.op-fu-a { min-width: 0; padding-left: 10px; border-left: 2px solid var(--member-color, var(--line-strong)); }
+.op-fu-error { margin: 0; color: var(--bad); font-size: 12.5px; }
+.op-ask { display: grid; gap: 6px; width: 100%; margin-top: 10px; }
+.op-ask textarea { width: 100%; min-height: 56px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 13px; line-height: 1.55; resize: vertical; outline: none; }
+.op-ask textarea:focus { border-color: var(--accent); }
+.op-ask-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.op-ask-tools .op-chip { margin-right: auto; }
+.op-chip { padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); font-size: 12px; }
+.op-chip:hover:not(:disabled) { border-color: var(--line-strong); color: var(--text); }
+
+/* ---------- the conclusion as a structured card ---------- */
+.synth { display: grid; gap: 10px; }
+.synth-decision { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.synth-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.turn-synthesis .synth-head b.synth-kicker { display: inline; font-size: 12px; font-weight: 600; color: var(--accent-text); }
+.turn-synthesis .synth-head b.synth-kicker.muted { color: var(--muted); }
+.synth-badge { padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2); font-size: 11.5px; line-height: 18px; }
+.synth-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.synth .synth-block { margin: 0; min-width: 0; padding: 8px 12px; border-radius: var(--r-md); border-left: 3px solid var(--line-strong); }
+.synth .synth-block.agree { background: var(--ok-soft); border-left-color: var(--ok); }
+.synth .synth-block.dissent { background: var(--warn-soft); border-left-color: var(--warn); }
+.synth .synth-block > b { display: block; padding: 0; background: none; font-size: 12.5px; }
+.synth-steps { min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.synth-steps > b { display: block; margin-bottom: 2px; font-size: 12.5px; }
+.synth-steps ol { margin: 0; padding-left: 1.5em; }
+.synth-steps li::marker { color: var(--accent-text); font-weight: 600; }
+.ds-synthesis.synth { padding: 0; border: 0; background: none; }
+
+/* ---------- 微调后执行 ---------- */
+.synth-tweak { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.synth-tweak textarea { width: 100%; min-height: 140px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; line-height: 1.6; resize: vertical; outline: none; }
+.synth-tweak textarea:focus { border-color: var(--accent); background: var(--surface); }
+.synth-tweak-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.synth-tweak-tools small { flex: 1 1 220px; min-width: 0; color: var(--muted); font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .op-col { transition: none; }
+}

@@ -1,0 +1,62 @@
+/* Workbench memory brief. Semantic tokens follow all palettes in light and dark. */
+
+.memory-count { min-width: 16px; padding: 0 4px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2);
+  font-size: 10.5px; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.memory-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.memory-dot.behind { background: var(--attention); }
+.memory-dot.live { animation: memory-pulse 1.4s var(--ease) infinite; }
+@keyframes memory-pulse { 50% { opacity: .35; } }
+
+.memory-panel {
+  display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--surface); color: var(--text); font-size: var(--fs-sm);
+}
+.memory-head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 9px 8px 9px 14px; border-bottom: 1px solid var(--line); }
+.memory-head > b { font-weight: 600; }
+.memory-tag { padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-2); font-size: 11px; line-height: 18px; }
+.memory-tag.ai { background: var(--accent-soft); color: var(--accent-text); }
+.memory-tag.user { background: var(--ok-soft); color: var(--ok); }
+.memory-cover { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+.memory-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 12px 14px; }
+.memory-note { margin: 0; padding: 6px 9px; border-radius: var(--r-sm); background: var(--attention-soft); color: var(--attention); font-size: 12px; line-height: 1.55; }
+.memory-note.live { background: var(--accent-soft); color: var(--accent-text); }
+.memory-error { margin: 0; padding: 6px 9px; border-radius: var(--r-sm); background: var(--bad-soft); color: var(--bad); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.memory-body .wb-notice { margin: 0; }
+
+.memory-body h4 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.memory-body h4 small { font-weight: 400; color: var(--muted); }
+.memory-pinned { padding: 9px 10px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-md); background: var(--surface-2); }
+.memory-pinned h4 .icon { align-self: center; color: var(--accent-text); }
+.memory-pinned ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+.memory-pinned li { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0 2px 2px; line-height: 1.55; }
+.memory-pinned li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.memory-pinned li .wb-tool { flex: none; width: 22px; height: 22px; }
+.memory-add { display: flex; gap: 6px; }
+.memory-add input { flex: 1; min-width: 0; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; outline: none; }
+.memory-add input:focus { border-color: var(--accent); }
+
+.memory-section p { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+.memory-section ul { margin: 0; padding-left: 1.2em; line-height: 1.65; }
+.memory-section li { overflow-wrap: anywhere; }
+.memory-section ul.memory-files { padding-left: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.memory-files code { font-size: 11.5px; }
+.memory-empty { color: var(--muted); font-size: 12px; }
+.memory-archive { border-top: 1px dashed var(--line-strong); padding-top: 8px; font-size: 12.5px; color: var(--text-2); }
+.memory-archive summary { cursor: pointer; color: var(--muted); }
+.memory-archive p { margin: 6px 0 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.memory-edit { display: grid; gap: 10px; }
+.memory-edit label { display: grid; gap: 4px; }
+.memory-edit label > span { display: flex; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.memory-edit label small { font-weight: 400; color: var(--muted); }
+.memory-edit textarea { width: 100%; min-height: 60px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface-2); color: var(--text); font: inherit; font-size: 12.5px; line-height: 1.55; resize: vertical; outline: none; }
+.memory-edit textarea:focus { border-color: var(--accent); background: var(--surface); }
+
+.memory-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 9px 14px; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-dot.live { animation: none; }
+}

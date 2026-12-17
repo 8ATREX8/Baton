@@ -1,0 +1,203 @@
+/* The message box shared by a new conversation and a follow-up (ComposerCore), its status strip,
+   and the new-conversation page around it. Sizes and colours come from the tokens in styles.css. */
+
+.composer-core { display: flex; flex-direction: column; min-width: 0; container: composer / inline-size; }
+.composer-shortcuts { position: absolute; display: flex; gap: 4px; }
+.composer-shortcuts button {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 7px;
+  font-size: var(--fs-xs); color: var(--muted); line-height: 1.4;
+}
+.composer-shortcuts button:is(:hover, :focus-visible) { color: var(--text); background: var(--hover); }
+.composer-shortcuts button:is(:hover, :focus-visible) kbd { color: var(--text); border-color: var(--line-strong); }
+.home .composer-shortcuts { left: 12px; bottom: 5px; }
+.followup .chat-input { display: flex; align-items: flex-start; }
+.followup .chat-input textarea { flex: 1; min-width: 0; }
+.followup .composer-shortcuts { position: static; flex: none; margin: 13px 28px 0 0; }
+/* The hint can wrap in a split view without running behind the shortcut keys. */
+@container composer (max-width: 510px) {
+  .followup .shortcut-label { display: none; }
+  .followup .composer-shortcuts { gap: 0; }
+}
+
+/* Bottom row: chips for the next message on the left, permission, attachments and send on the right. */
+.dispatch-goal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: var(--sp-2); margin: 0 14px var(--sp-2); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2);
+  color: var(--text-2); font-size: var(--fs-xs); line-height: var(--lh-ui);
+}
+.dispatch-goal-detail { display: grid; flex: 1; min-width: 0; gap: var(--sp-1); overflow-wrap: anywhere; }
+.dispatch-goal-detail strong { color: var(--text); }
+.dispatch-goal-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dispatch-goal-controls { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dispatch-goal-controls button { color: var(--accent-text); font-size: inherit; }
+.dispatch-goal-controls button:disabled { color: var(--muted); cursor: default; }
+
+.composer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 6px 10px 10px 12px; }
+.composer-core.home .composer-bar { padding: var(--sp-2) 12px 12px 14px; }
+.composer-chips { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.composer-buttons { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-inline-start: auto; }
+.composer-bar .ui-chip, .composer-bar .pill-field { height: 30px; }
+.composer-bar .ui-chip:not(.mode, .attention, .running), .composer-bar .pill-field {
+  background: transparent; border-color: transparent; padding-inline: 8px;
+}
+.composer-bar .ui-chip:is(:hover, [aria-expanded=true]):not(:disabled), .composer-bar .pill-field:hover { background: var(--surface-2); }
+.composer-bar .mode-chip { font-weight: 600; }
+.mode-switch { display: inline-flex; align-items: center; }
+.mode-shortcut { display: none; }
+/* Only show direct switches when there is space beside the model and permission controls. */
+@container composer (min-width: 738px) {
+  .mode-switch { gap: 1px; background: var(--surface-2); border-radius: var(--r-pill); padding: 2px; }
+  .mode-switch .mode-chip { background: var(--surface); box-shadow: var(--shadow-sm); height: 28px; }
+  .mode-shortcut { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 8px;
+    font-size: var(--fs-xs); color: var(--text-2); border-radius: var(--r-pill); }
+  .mode-shortcut:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+  .mode-shortcut.manual, .selected-manual .ui-menu-wrap { order: 1; }
+  .mode-shortcut.consensus, .selected-consensus .ui-menu-wrap { order: 2; }
+  .mode-shortcut.auto, .selected-auto .ui-menu-wrap { order: 3; }
+}
+.composer-bar .ui-chip:disabled { opacity: 1; cursor: default; }
+.composer-bar .mode-chip:disabled { background: var(--accent-soft); }
+.strategy-chip .strategy-pending { padding: 0 6px; border-radius: var(--r-pill); background: var(--attention-soft); color: var(--attention); font-size: 11px; }
+
+/* The strip sits on the box's top edge like a tab and only appears when it has something to say. */
+.status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); margin: 0 14px; padding: 5px 12px;
+  border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-2);
+  color: var(--text-2); font-size: var(--fs-xs); line-height: var(--lh-ui); }
+.status-strip .run-note, .status-strip .queue-note { display: inline-flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.status-strip .queue-note { color: var(--attention); }
+.status-strip .strip-hint { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; color: var(--muted); }
+.status-strip .strip-approvals { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--attention-soft); color: var(--attention); font-size: var(--fs-xs); font-weight: 600; }
+.status-strip .strip-approvals span { font-weight: 400; }
+.status-strip .strip-approvals:hover { box-shadow: 0 0 0 1px var(--attention); }
+.status-strip .followup-note { flex-basis: 100%; margin: 0 -6px; }
+.status-strip .followup-note:only-child { margin-block: 1px; }
+/* 「顺便问一句」: a quiet way into the /btw side question while a turn runs. */
+.status-strip .strip-btw { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; padding: 1px 8px; border-radius: var(--r-pill);
+  color: var(--accent-text); font-size: var(--fs-xs); transition: background-color var(--dur-fast) var(--ease); }
+.status-strip .strip-hint + .strip-btw { margin-inline-start: 0; }
+.status-strip .strip-btw:hover, .status-strip .strip-btw:focus-visible { background: var(--accent-soft); outline: none; }
+
+/* ---------- new conversation page ---------- */
+.composer-context { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3); font-size: var(--fs-sm); color: var(--muted); }
+.composer-context .project-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; margin-inline-start: -9px; border-radius: 7px;
+  color: var(--text-2); font-size: var(--fs-sm); }
+.composer-context .project-link:hover { background: var(--hover); color: var(--text); }
+.composer-context .icon { color: var(--muted); }
+.composer-context .project-link { min-width: 0; max-width: 100%; }
+.composer-context .project-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-context .oct-home-toggle { margin: 0 0 0 auto; }
+.composer-wrap > .error-box { margin-top: var(--sp-3); }
+
+.suggestions { display: grid; margin: 22px 4px 0; gap: 2px; }
+.suggestion {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--radius);
+  font-size: var(--fs-md); text-align: left; color: var(--text-2); transition: background-color var(--dur-fast) var(--ease);
+}
+.suggestion .icon { color: var(--muted); }
+.suggestion::after { content: '↖'; margin-left: auto; opacity: 0; color: var(--muted); }
+.suggestion:is(:hover, :focus-visible) { background: var(--surface-2); color: var(--text); }
+.suggestion:is(:hover, :focus-visible)::after { opacity: 1; }
+
+.composer-core > form { position: relative; }
+.composer-suggestions { position: absolute; z-index: 6; inset-inline: 0; max-height: min(32vh, 280px);
+  overflow-y: auto; padding: 4px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow); }
+.home .composer-suggestions { top: calc(100% + 4px); }
+.followup .composer-suggestions { bottom: calc(100% + 4px); }
+.composer-suggestions button, .composer-suggestions small { display: block; width: 100%; padding: 6px 10px; text-align: left; overflow-wrap: anywhere; }
+.composer-suggestions button[aria-selected=true], .composer-suggestions button:hover { background: var(--accent-soft); color: var(--accent-text); }
+.composer-suggestions code { margin-right: 10px; }
+/* With earlier conversations to offer, `@` splits into two labelled groups; arrows and Tab move across both. */
+.composer-suggestions .suggestion-heading { padding: 6px 10px 2px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.composer-suggestions .suggestion-group + .suggestion-group { margin-top: 4px; padding-top: 2px; border-top: 1px solid var(--line); }
+.composer-suggestions button.suggestion-chat { display: flex; align-items: center; gap: var(--sp-2); }
+.suggestion-chat-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggestion-chat-meta { flex-shrink: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+/* Earlier conversations picked with `@`: removable chips beside the attachments. Their digests go with the message. */
+.mention-refs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 4px 12px 2px; }
+.mention-ref { display: inline-flex; align-items: center; gap: 5px; max-width: 280px; padding: 2px 3px 2px 8px; border: 1px solid var(--line);
+  border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: var(--fs-xs); }
+.mention-ref-kind { flex-shrink: 0; color: var(--text-2); }
+.mention-ref-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.mention-ref-remove { flex-shrink: 0; width: 18px; height: 18px; display: grid; place-items: center; border-radius: var(--r-pill); color: var(--text-2); }
+.mention-ref-remove:hover:not(:disabled), .mention-ref-remove:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+.mention-ref-remove:disabled { opacity: .5; cursor: default; }
+
+/* ---------- send drafts box ----------
+   Queued messages above the follow-up box. Neutral surfaces and the accent only: a queued message waits on the
+   turn before it, not on the user, so it never takes the amber "needs you" colour. */
+.send-drafts { margin: 0 14px var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+  box-shadow: var(--shadow-sm); overflow: hidden; font-size: var(--fs-sm); }
+.drafts-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-2); padding: 4px 8px 4px 4px; background: var(--surface-2); }
+.send-drafts:not(.collapsed) .drafts-head { border-bottom: 1px solid var(--line); }
+.drafts-toggle { flex: 1 1 12em; min-width: 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: var(--r-sm);
+  color: var(--text-2); text-align: left; }
+.drafts-toggle:hover, .drafts-toggle:focus-visible { background: var(--hover); color: var(--text); outline: none; }
+.drafts-fold { color: var(--muted); transition: transform var(--dur-fast) var(--ease); }
+.send-drafts.collapsed .drafts-fold { transform: rotate(-90deg); }
+.drafts-title { font-weight: 600; color: var(--text); white-space: nowrap; }
+.drafts-peek { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.drafts-controls { display: flex; align-items: center; gap: var(--sp-2); margin-inline-start: auto; }
+.drafts-mode { display: inline-flex; padding: 2px; border-radius: var(--r-pill); background: var(--surface-3); }
+.drafts-mode button { padding: 2px 10px; border-radius: var(--r-pill); color: var(--text-2); font-size: var(--fs-xs);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.drafts-mode button.on { background: var(--surface); color: var(--accent-text); font-weight: 600; box-shadow: var(--shadow-sm); }
+.drafts-mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.drafts-clear, .drafts-confirm button { padding: 3px 8px; border-radius: var(--r-sm); color: var(--text-2); font-size: var(--fs-xs); }
+.drafts-clear:hover, .drafts-confirm button:hover { background: var(--hover); color: var(--text); }
+.drafts-confirm { display: inline-flex; align-items: center; gap: 4px; color: var(--text); font-size: var(--fs-xs); }
+.drafts-confirm button.danger, .draft-actions button.danger:hover { color: var(--bad); }
+.drafts-confirm button.danger { background: var(--bad-soft); font-weight: 600; }
+.drafts-hint { margin: 0; padding: 6px 12px 0; color: var(--muted); font-size: var(--fs-xs); }
+.drafts-list { list-style: none; margin: 0; padding: 4px 6px 6px; display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; }
+.draft { display: flex; align-items: flex-start; gap: var(--sp-2); padding: 6px 6px 6px 2px; border-radius: var(--r-md); outline: none;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.draft:hover, .draft:focus-within, .draft:focus-visible { background: var(--hover); }
+.draft:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.draft.dragging { opacity: .5; }
+.draft.drop-target { box-shadow: inset 0 2px 0 var(--accent); }
+.draft-grip { flex-shrink: 0; width: 12px; padding-top: 2px; color: var(--muted); font-size: 11px; letter-spacing: -2px; cursor: grab; user-select: none; }
+.draft-n { flex-shrink: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-pill); display: inline-grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.draft-text { flex: 1; min-width: 0; margin: 1px 0 0; color: var(--text); line-height: var(--lh-ui); overflow-wrap: anywhere; white-space: pre-wrap;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.draft-text i { color: var(--muted); }
+.draft-files { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; margin-top: 1px; border-radius: var(--r-pill);
+  background: var(--surface-3); color: var(--text-2); font-size: 11px; }
+.draft-actions { flex-shrink: 0; display: inline-flex; align-items: center; gap: 1px; }
+.draft-actions button { width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-2); }
+.draft-actions button:hover:not(:disabled), .draft-actions button:focus-visible { background: var(--surface-3); color: var(--text); outline: none; }
+.draft-actions button:disabled { opacity: .35; cursor: default; }
+.draft-actions .draft-move { width: 20px; opacity: 0; }
+.draft:hover .draft-move, .draft:focus-within .draft-move { opacity: 1; }
+.draft-actions .draft-move:disabled { opacity: 0; }
+.draft:hover .draft-move:disabled, .draft:focus-within .draft-move:disabled { opacity: .3; }
+.draft-move.up .icon { transform: rotate(180deg); }
+.draft-edit { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.draft-edit textarea { width: 100%; resize: vertical; min-height: 56px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font: inherit; line-height: var(--lh-ui); }
+.draft-edit textarea:focus { outline: none; border-color: var(--accent); }
+.draft-edit-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.draft-edit-actions small { margin-inline-end: auto; color: var(--muted); font-size: 11px; }
+.draft-edit-actions button { padding: 3px 10px; border-radius: var(--r-sm); color: var(--text-2); font-size: var(--fs-xs); }
+.draft-edit-actions button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.draft-edit-actions button.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.draft-edit-actions button.primary:hover:not(:disabled) { background: var(--accent-hover); color: var(--on-accent); }
+.draft-edit-actions button:disabled { opacity: .5; cursor: default; }
+.drafts-error { margin: 0; padding: 0 12px 8px; color: var(--bad); font-size: var(--fs-xs); }
+@media (prefers-reduced-motion: reduce) {
+  .drafts-fold, .drafts-mode button, .draft { transition: none; }
+}
+/* A skill row in the `/` menu: trigger, title, one line of description, and a quiet source tag at the end. */
+.composer-suggestions button.suggestion-skill { display: flex; align-items: baseline; gap: var(--sp-2); }
+.composer-suggestions button.suggestion-skill code { flex: none; margin-right: 0; }
+.suggestion-skill-title { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggestion-skill-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+.composer-suggestions button[data-off-mode] .suggestion-skill-title { color: var(--muted); }
+.skill-scope { flex: none; align-self: center; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--r-pill);
+  color: var(--muted); font-size: 10.5px; line-height: 16px; }
+.skill-scope[data-scope=project] { border-color: transparent; background: var(--accent-soft); color: var(--accent-text); }
+.skill-scope[data-scope=global] { border-color: transparent; background: var(--surface-2); color: var(--text-2); }
